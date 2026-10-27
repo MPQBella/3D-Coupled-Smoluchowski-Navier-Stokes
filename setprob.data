@@ -1,0 +1,4 @@
+ 30.d0            ro     the shear layer width parameter  30
+ 0.05d0           delta  the size of the perturbation
+ 1                iflag  project the initial velocities
+ 1.0d-2           eta    viscosity
