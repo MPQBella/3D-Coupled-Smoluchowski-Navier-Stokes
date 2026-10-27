@@ -13,12 +13,11 @@
        integer i, j, k
        double precision xi, yj, zk
        double precision xc, yc, zc, fac
-              
-       double precision pi2
+
+       double precision pi2, pi
        common /compro/  pi2
        
-       fac = 8d0
-       xc = 0d0 ; yc = xc ; zc = 4d0
+          
        		
        do i = 1-mbc, mx+mbc
        
@@ -26,14 +25,18 @@
 
          do j = 1-mbc, my+mbc
 	 
-	   yj = ylower + (j-0.5d0)*dy
+	        yj = ylower + (j-0.5d0)*dy
 	   
-	   do k = 1-mbc, mz+mbc
+	      do k = 1-mbc, mz+mbc
 	 
-	     zk = zlower + (k-0.5d0)*dz
-             
-             q(i,j,k,1) = dexp(-fac*( (xi-xc)**2 + (yj-yc)**2 + (zk-zc)**2) )
-             q(i,j,k,2:6) = 0d0
+	        zk = zlower + (k-0.5d0)*dz
+
+ 
+             r1 = (xi-50.d0)**2+(yj-50.d0)**2 +(zk-25.d0)**2
+             q(i,j,k,1) = 1.d0*dexp(-0.01d0*r1)
+
+
+             q(i,j,k,2:meqn) = 0d0
              
            enddo
          enddo
