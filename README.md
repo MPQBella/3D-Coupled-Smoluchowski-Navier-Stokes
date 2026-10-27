@@ -35,7 +35,7 @@ The coupled system is solved numerically using the following methods:
 The following software is required:
 
 - Fortran compiler (e.g. `gfortran`)
-- BLAS and LAPACK libraries
+- LAPACK libraries
 - Make
 
 ## Compilation and Execution
