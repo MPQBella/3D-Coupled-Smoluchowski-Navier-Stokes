@@ -53,3 +53,13 @@ Run the simulation using:
 ./xclaw
 ```
 
+## Output
+
+The simulation results are written in Clawpack output files (`fort.*`).
+
+MATLAB scripts can be used to visualize the particle distribution and fluid velocity field.
+
+## Further Documentation
+
+More detailed information about the mathematical model, numerical methods, and code structure can be found in the `docs/` directory.
+
