@@ -2,8 +2,6 @@
 
 **Authors:** Bella Duong and Erik Chudzik
 
-This project was developed in collaboration with Erik Chudzik.
-
 This repository contains a Fortran implementation of a three-dimensional coupled kinetic-fluid model describing the sedimentation of rod-like particles in a fluid under the influence of gravity. The model combines the Smoluchowski equation with the incompressible Navier–Stokes equations.
 
 The implementation is based on the Clawpack framework.
@@ -21,4 +19,37 @@ The implementation is based on the Clawpack framework.
 - `matlab/`: MATLAB routines for visualization and post-processing.
 - `docs/`: Additional documentation of the mathematical model, numerical methods, program structure, and usage.
 
+## Numerical Methods
+
+The coupled system is solved numerically using the following methods:
+
+- **Finite volume method:** Spatial discretization of the transport equations.
+- **Wave-propagation method:** Numerical solution of the hyperbolic transport terms.
+- **Riemann solvers:** Computation of wave speeds and wave propagation in three spatial directions.
+- **Crank–Nicolson method:** Time discretization of the diffusion terms.
+- **Projection method:** Enforcement of the incompressibility condition.
+- **Strang splitting:** Combination of the different numerical steps.
+
+## Requirements
+
+The following software is required:
+
+- Fortran compiler (e.g. `gfortran`)
+- BLAS and LAPACK libraries
+- Make
+
+## Compilation and Execution
+
+Compile the program using:
+
+```bash
+make clean
+make xclaw
+```
+
+Run the simulation using:
+
+```bash
+./xclaw
+```
 
