@@ -2,7 +2,7 @@
 
 **Authors:** Bella Duong and Erik Chudzik
 
-This repository contains a Fortran implementation of a three-dimensional coupled kinetic-fluid model describing the sedimentation of rod-like particles in a fluid under the influence of gravity. The model combines the Smoluchowski equation with the incompressible Navier–Stokes equations.
+This repository contains a Fortran implementation of a three-dimensional coupled kinetic-fluid model describing the sedimentation of rod-like particles in a fluid under the influence of gravity. The model combines the Smoluchowski equation with the incompressible Navier–Stokes equations. The particle orientation distribution is approximated using spherical harmonics, resulting in a system of moment equations.
 
 The implementation is based on the Clawpack framework.
 
