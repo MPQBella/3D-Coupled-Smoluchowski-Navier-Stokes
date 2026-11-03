@@ -4,6 +4,12 @@
 
 
 !      Source term solver for the 3D Navier-Stokes equations
+!
+!      uvw: Fluid velocity components (u, v, w).
+!      mom1st: Zeroth moment of the particle distribution.
+!      eta: Parameter in the diffusion equation.
+!      delta: Buoyancy parameter.
+!      dU: Complex array used for the FFT.
 
       integer, intent(in) :: maxmx, maxmy, maxmz, mvel, mbc
       integer, intent(in) :: mx, my, mz
@@ -27,12 +33,10 @@
       common /compro/  pi2
       
       double precision, parameter :: delta = 1d0
-      
-      double precision xi, yj, zk
 
       dm(1) = mx ; dm(2) = my ; dm(3) = mz
       
-      ! ### First half timestep explicit Euler for additional source term 
+      ! First half timestep explicit Euler for additional source term 
 
       do k = 0, mz + 1
         do j = 0, my + 1
@@ -44,7 +48,7 @@
         enddo
       enddo
 
-      ! ### 
+      ! Solve the diffusion equation using Crank-Nicolson and FFT
 
       do L = 1, mvel
 
@@ -67,7 +71,7 @@
           enddo
         enddo
 
-        call fourn(dU,dm,3,1) ! FTT
+        call fourn(dU,dm,3,1) ! Forward FFT
 
         do k = 1, mz  
           do j = 1, my
@@ -96,7 +100,7 @@
           enddo
         enddo
 
-        call fourn(dU,dm,3,-1) ! FTT reversed
+        call fourn(dU,dm,3,-1) ! Inverse FFT
 
         do k = 1, mz  
           do j = 1, my
@@ -112,7 +116,7 @@
         
       enddo
       
-      ! ### Second half timestep explicit Euler for additional source term 
+      ! Second half timestep explicit Euler for additional source term 
 
       do k = 1 - mbc, mz + mbc
         do j = 1 - mbc, my + mbc
