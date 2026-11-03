@@ -66,7 +66,7 @@ The mathematical model is based on the work of Helzel and Tzavaras on the sedime
 
 - [Helzel and Tzavaras – Sedimentation of Rod-Like Particles](https://doi.org/10.48550/arXiv.1510.03235)
 
-The numerical implementation uses the wave-propagation method described by LeVeque.
+The hyperbolic part of the system is solved using the wave-propagation method described by LeVeque.
 
 - [LeVeque (2002) – Finite Volume Methods for Hyperbolic Problems](https://www.clawpack.org/fvmhp_materials/)
 
