@@ -162,7 +162,7 @@
 
          write(6,*) ' '
          write(6,*) '*** ERROR *** Insufficient storage allocated'
-         write(6,*) 'Recompile after increasing values in driver.f:'
+         write(6,*) 'Recompile after increasing values in driver.f90:'
          
          write(6,611) maxmx1
          write(6,612) maxmy1
