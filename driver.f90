@@ -2,8 +2,8 @@
 
       implicit double precision (a-h,o-z)
 
-!     # set parameters for maximum array sizes used in declarations
-!     # these must be increased for larger problems.
+!      set parameters for maximum array sizes used in declarations
+!      these must be increased for larger problems
 
       integer, parameter :: maxmx = 256
       integer, parameter :: maxmy = 256
