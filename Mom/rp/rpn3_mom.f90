@@ -40,8 +40,7 @@
       common /RandRinvC/ R_C(n,n), Rinv_C(n,n)
       common /Evalue/    Ew_A(n), Ew_B(n), Ew_C(n)
 
-!     split the jump in q at each interface into waves
-!     find a1 to a6, the coefficients of the 6 eigenvectors:
+! Decompose the jump in q into characteristic waves.
 
       ! for x direction
 
