@@ -26,7 +26,7 @@
 6 		    mwaves1      = number of waves in each Riemann solution (Moments)
 4 4 4 4 4 4	mthlim1(mw)  = limiter for each wave  (mw=1,mwaves1)
 
-1 		mwaves2      = number of waves in each Riemann solution (Navier Stokes)
+1 		    mwaves2      = number of waves in each Riemann solution (Navier Stokes)
 0 	    	mthlim2(mw)  = limiter for each wave  (mw=1,mwaves2)
 
 0.d0		t0          = initial time
