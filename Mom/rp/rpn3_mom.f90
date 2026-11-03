@@ -40,7 +40,7 @@
       common /RandRinvC/ R_C(n,n), Rinv_C(n,n)
       common /Evalue/    Ew_A(n), Ew_B(n), Ew_C(n)
 
-! Decompose the jump in q into characteristic waves.
+!     Decompose the jump in q into characteristic waves.
 
       ! for x direction
 
