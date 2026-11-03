@@ -2,6 +2,12 @@
       subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,mthlim1,mthlim2,q,uvw,work,aux,phi)
 !     =================================================================================================================
 
+!     q: Cell-averaged particle moments
+!     uvw: Cell-averaged fluid velocity components
+!     aux: Auxiliary array for the Riemann solvers
+!     phi: Scalar potential for the projection method
+!     work: Workspace for temporary arrays
+
       implicit double precision (a-h,o-z)
       
       external rpn3_mom,    rpt3_mom,    rptt3_mom
