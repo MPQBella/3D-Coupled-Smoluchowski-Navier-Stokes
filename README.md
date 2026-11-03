@@ -59,9 +59,13 @@ The simulation results are written in Clawpack output files (`fort.*`).
 MATLAB scripts can be used to visualize the particle distribution and fluid velocity field.
 
 
+
 ## References
 
 The mathematical model is based on the work of Helzel and Tzavaras on the sedimentation of rod-like particles in dilute suspensions.
 
-The numerical implementation uses the Clawpack wave-propagation framework.
+- [Helzel and Tzavaras – Sedimentation of Rod-Like Particles](https://doi.org/10.48550/arXiv.1510.03235)
+
+The numerical implementation uses the [Clawpack wave-propagation framework](https://www.clawpack.org/).
+
 
