@@ -4,10 +4,10 @@ c     ==================================================================
      &                  bmasdq,bpasdq)
 c     ==================================================================
 c
-c     # Riemann solver in the transverse direction.
-c     # This is a dummy routine that returns zeros and is only intended
-c     # to illustrate the format of this routine.  See various example
-c     # directories for better examples.
+c      Riemann solver in the transverse direction.
+c      This is a dummy routine that returns zeros and is only intended
+c      to illustrate the format of this routine.  See various example
+c      directories for better examples.
 c
 
       implicit double precision (a-h,o-z)
