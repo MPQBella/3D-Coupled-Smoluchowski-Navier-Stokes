@@ -1,4 +1,6 @@
+!     ========================================================================================================
       subroutine rptt3_mom(ixyz,icoor,maxm,meqn,mwaves,mbc,mx,ql,qr,aux1,aux2,aux3,maux,imp,impt,bsasdq,cmbsasdq,cpbsasdq)
+!     ========================================================================================================
 
 !     Double transverse Riemann solver.
 !     This routine performs the transverse splitting of flux differences.
