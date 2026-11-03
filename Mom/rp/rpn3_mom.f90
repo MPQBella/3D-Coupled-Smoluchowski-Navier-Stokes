@@ -77,7 +77,7 @@
 
 
   
-   ! for y direction
+      ! for y direction
 
       else if (ixyz == 2) then
         do 21 i = 2-mbc, mx+mbc
