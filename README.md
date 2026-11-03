@@ -12,11 +12,12 @@ The implementation is based on the Clawpack framework.
 - `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including pressure projection, diffusion, and Riemann solvers.
 - `Mom/`: Moment equations for the particle orientation distribution, source terms, Riemann solvers, and associated matrices.
 - `clawlib/`: Supporting routines based on the Clawpack wave-propagation framework.
+- `matlab/`: MATLAB routines for visualization and post-processing.
 - `q_init.f90`: Initialization of the particle moments.
 - `vel_init.f90`: Initialization of the fluid velocity.
 - `setprob.f90`: Reads eigenvalues, eigenvector matrices, and simulation parameters.
 - `setprob.data`: Defines the simulation parameters.
-- `matlab/`: MATLAB routines for visualization and post-processing.
+
 
 ## Numerical Methods
 
