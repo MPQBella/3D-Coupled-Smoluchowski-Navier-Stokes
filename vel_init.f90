@@ -17,16 +17,11 @@
        common /compro/  pi2
 		
        do i = 1-mbc, mx+mbc
-       
-         xi = xlower + (i-0.5d0)*dx
-
+          xi = xlower + (i-0.5d0)*dx
          do j = 1-mbc, my+mbc
-	 
-	   yj = ylower + (j-0.5d0)*dy
-	   
-	   do k = 1-mbc, mz+mbc
-	 
-	     zk = zlower + (k-0.5d0)*dz
+	        yj = ylower + (j-0.5d0)*dy
+	     do k = 1-mbc, mz+mbc
+	        zk = zlower + (k-0.5d0)*dz
              
              uvw(i,j,k,1) = 0d0
              uvw(i,j,k,2) = 0d0
