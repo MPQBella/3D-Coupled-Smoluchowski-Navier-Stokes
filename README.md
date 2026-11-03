@@ -17,7 +17,6 @@ The implementation is based on the Clawpack framework.
 - `setprob.f90`: Reads eigenvalues, eigenvector matrices, and simulation parameters.
 - `setprob.data`: Defines the simulation parameters.
 - `matlab/`: MATLAB routines for visualization and post-processing.
-- `docs/`: Additional documentation of the mathematical model, numerical methods, program structure, and usage.
 
 ## Numerical Methods
 
