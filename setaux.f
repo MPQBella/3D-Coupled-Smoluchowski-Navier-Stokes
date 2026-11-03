@@ -3,7 +3,7 @@ c     ============================================
      &               zlower,dx,dy,dz,maux,aux)
 c     ============================================
 c
-c     # set auxiliary arrays 
+c     set auxiliary arrays 
      
       implicit double precision (a-h,o-z)
       dimension aux(1-mbc:maxmx+mbc,1-mbc:maxmy+mbc, 
