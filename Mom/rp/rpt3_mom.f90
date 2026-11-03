@@ -63,12 +63,13 @@
       common /RandRinvC/ R_C(n,n), Rinv_C(n,n)
       common /Evalue/ Ew_A(n), Ew_B(n), Ew_C(n)
 
+
 !     Compute the transverse fluctuations
 !     -----------------------------------
 
-!     .....................................................
+
 !     Case 1: ixyz = 1, icoor = 2: slice is in x, split in y -> use B 
-!     .....................................................
+
       if (ixyz == 1 .and. icoor == 2) then
         do 20 i = 2-mbc, mx+mbc
          ! Compute beta  = Rinv_B* asdq
@@ -94,9 +95,9 @@
 20      continue
 
 
-!     .....................................................
+
 !     Case 2: ixyz = 1, icoor = 3: slice is in x, split in z -> use C
-!     .....................................................
+
       else if (ixyz == 1 .and. icoor == 3) then
         do 21 i = 2-mbc, mx+mbc
          ! Compute beta  = Rinv_C * asdq
@@ -122,9 +123,9 @@
 21      continue
 
 
-!     ..........................................................
+
 !     Case 3: ixyz = 2, icoor = 2: slice is in y, split in z -> use C
-!     ..........................................................
+
       else if (ixyz == 2 .and. icoor == 2) then
         do 22 i = 2-mbc, mx+mbc
          ! Compute beta  = Rinv_C * asdq
@@ -150,9 +151,9 @@
 22      continue
 
 
-!     .....................................................
+
 !     Case 4: ixyz = 2, icoor = 3: slice is in y, split in x -> use A
-!     .....................................................
+
       else if (ixyz == 2 .and. icoor == 3) then
         do 23 i = 2-mbc, mx+mbc
          ! Compute beta  = Rinv_A * asdq
@@ -178,12 +179,12 @@
 23      continue
 
 
-!     ..........................................................
+
 !     Case 5: ixyz = 3, icoor = 2: slice is in z, split in x -> use A
-!     ..........................................................
+
       else if (ixyz == 3 .and. icoor == 2) then
         do 24 i = 2-mbc, mx+mbc
-         ! Compute beta  = Rinv_C * asdq
+         ! Compute beta  = Rinv_A * asdq
           do k = 1, mwaves
             beta(k) = 0.0d0
             do j = 1, meqn
@@ -206,9 +207,9 @@
 24      continue
 
 
-!     .....................................................
+
 !     Case 6: ixyz = 3, icoor = 3: slice is in z, split in y -> use B
-!     .....................................................
+
       else if (ixyz == 3 .and. icoor == 3) then
         do 25 i = 2-mbc, mx+mbc
          ! Compute beta  = Rinv_B * asdq
