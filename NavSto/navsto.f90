@@ -3,6 +3,13 @@
                         cflv,nv,method,mthlim,mthbc,work,mwork,info,rpn3,rpt3,rptt3)
 !     =========================================================================================================
 
+!     Solve the 3D incompressible Navier-Stokes equations for one time step.
+!
+!     uvw: Cell-averaged fluid velocity components (u, v, w).
+!     mom1st: Zeroth moment of the particle distribution.
+!     aux: Auxiliary array containing fluid velocity components.
+!     phi: Scalar potential used in the projection step.
+
       implicit double precision (a-h,o-z)
       external rpn3, rpt3, rptt3
       
@@ -16,17 +23,8 @@
       dimension mthlim(mwaves), method(7), dtv(5), cflv(4), nv(2), mthbc(6)
       
       maxm = max0(maxmx, maxmy, maxmz)
-           
-      !info = 0
-      !t = tstart 
-      !maxn = nv(1)
-      !dt = dtv(1)   !# initial dt
-      !cflmax = 0d0
-      !dtmin = dt
-      !dtmax = dt
-      !nv(2) = 0
-
       maux = method(7) 
+
 
       if ( method(5) .lt. 2 ) then
       
@@ -51,8 +49,8 @@
          
       endif
 
-!     # partition work array into pieces needed for local storage in 
-!     # step3 routine. Find starting index of each piece:
+!      partition work array into pieces needed for local storage in 
+!      step3 routine. Find starting index of each piece:
 
       i0qadd   = 1
       i0fadd   = i0qadd   +   (maxm+2*mbc)*mvel
@@ -84,17 +82,17 @@
       mused  = i0next  - 1                    ! space already used
       mwork1 = mwork   - mused                ! remaining space (passed to step3)
 
-!     # extend data from grid to bordering boundary cells:
+!     Apply boundary conditions
 
       call bc3(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux,told,dt,mthbc)
 
       if ( method(5) .eq. 2 ) then
          
-!     # with Strang splitting for source term:
-!     # First need to store solution before taking
-!     # step on source terms in case we need to redo everything with
-!     # a smaller time step if the Courant number is too large in 
-!     # subroutine step2.
+!      with Strang splitting for source term:
+!      First need to store solution before taking
+!      step on source terms in case we need to redo everything with
+!      a smaller time step if the Courant number is too large in 
+!      subroutine step2.
 
         call copy3(maxmx,maxmy,maxmz,mvel,mbc,uvw,work(i0qwrk2))
 
@@ -104,19 +102,19 @@
 
       endif
 
-!     # copy q into qwork1.  q is updated in step2 and qwork1 is
-!     # preserved to provide data for Riemann problems.
-!     # qwork1 can also be used to restart if the Courant number is 
-!     # too large, unless Strang splitting is used in which case we
-!     # must use the values already stored above before
-!     # taking the source term step.
+!      copy q into qwork1.  q is updated in step2 and qwork1 is
+!      preserved to provide data for Riemann problems.
+!      qwork1 can also be used to restart if the Courant number is 
+!      too large, unless Strang splitting is used in which case we
+!      must use the values already stored above before
+!      taking the source term step.
 
-!     # take one step on the conservation law:
+!      take one step on the conservation law:
 
       call copy3(maxmx,maxmy,maxmz,mvel,mbc,uvw,work(i0qwrk1))
 
 !  ---
-!     # projection step.
+!     projection step.
 !  ---
 
       call bc3(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux,told,dt,mthbc)
@@ -124,7 +122,7 @@
       call projection(maxmx,maxmy,maxmz,mbc,mx,my,mz,xlower,ylower,zlower,maux,mvel,dx,dy,dz,dt,told,uvw,aux,mthbc,phi)
       
 !  ---
-!     # update cell center uvw values
+!     update cell center uvw values
 !  ---
 
       call div_free_cell_ave(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,dx,dy,dz,phi,uvw)
@@ -132,9 +130,9 @@
       call bc3(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux,told,dt,mthbc)
          
 !  ---
-!     # Advection part
+!      Advection part
 !  ---
-         
+
       if ( method(3) .ge. 0 ) then
 		
         call  step3(maxm,maxmx,maxmy,maxmz,mvel,mwaves,mbc,mx,my,mz,work(i0qwrk1),uvw,aux,dx,dy,dz,dt,method,mthlim,cfl,          &
@@ -224,13 +222,13 @@
       call bc3(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux,told,dt,mthbc)
 
 !  ---
-!     # projection step.
+!      projection step.
 !  ---
 
       call projection(maxmx,maxmy,maxmz,mbc,mx,my,mz,xlower,ylower,zlower,maux,mvel,dx,dy,dz,dt,told,uvw,aux,mthbc,phi)     
 
 !  ---
-!     # update cell center q values
+!      update cell center q values
 !  ---
 
       call div_free_cell_ave(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,dx,dy,dz,phi,uvw)
