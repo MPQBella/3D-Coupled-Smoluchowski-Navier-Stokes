@@ -15,10 +15,11 @@ c     ==================================================================
 
       amdq = 0d0 ; apdq = 0d0 ; s = 0d0
 
+c     Compute the jump and split it into left- and right-going
       do i = 2-mbc, mx+mbc
          s(i,1) = auxl(i,ixyz)
          do m = 1, meqn
-            wave(i,m,1) = (ql(i,m) - qr(i-1,m))! Sprung
+            wave(i,m,1) = (ql(i,m) - qr(i-1,m))
             amdq(i,m) = amdq(i,m) + dmin1(auxl(i,ixyz),0.d0)
      &                  *wave(i,m,1)
             apdq(i,m) = apdq(i,m) + dmax1(auxl(i,ixyz),0.d0) 
