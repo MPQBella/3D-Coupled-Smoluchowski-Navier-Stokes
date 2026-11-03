@@ -1,3 +1,4 @@
+c     ===========================================================
       subroutine rptt3_navsto(ixyz,icoor,maxm,meqn,mwaves,mbc,mx,
      &                  ql,qr,aux1,aux2,aux3,maux,imp,impt,bsasdq,
      &                  cmbsasdq,cpbsasdq)
@@ -5,9 +6,9 @@ c     ===========================================================
 c
 c     Double transverse Riemann solver for 3D advection equation.
 c
-c     ixyz   : normale Richtung (1=x, 2=y, 3=z)
-c     icoor  : erste transversale Richtung, in der bsasdq bereits vorliegt
-c     bsasdq : transversale Fluktuation (Ergebnis aus rpt3)
+c     ixyz: Normal direction (1=x, 2=y, 3=z).
+c     bsasdq: Transverse fluctuation (results from rpt3)
+c     aux1,aux2,aux3 : Auxiliary arrays containing fluid velocities
 c
 c
 c     #               x-like direction   y-like direction   z-like direction
@@ -15,8 +16,8 @@ c     #      ixyz=1:        x                  y                  z
 c     #      ixyz=2:        y                  z                  x
 c     #      ixyz=3:        z                  x                  y
 c
-c     #    icoor indicates direction in which the transverse solve should
-c     #         be performed.
+c     #      icoor indicates direction in which the transverse solve should
+c     #            be performed.
 c     #      icoor=2: split in the y-like direction.
 c     #      icoor=3: split in the z-like direction.
 c
@@ -34,7 +35,7 @@ c
 c     #    The parameters imp and impt are generally needed only if aux
 c     #    arrays are being used, in order to access the appropriate
 c     #    variable coefficients:
-
+c
 c     #    imp =  1 if bsasdq = B^*A^- \Dq, a left-going flux difference
 c     #           2 if bsasdq = B^*A^+ \Dq, a right-going flux difference
 c     #    impt = 1 if bsasdq = B^-A^* \Dq, a down-going flux difference
@@ -46,9 +47,6 @@ c     #    aux1(:,:,2) and aux3(:,:,2) are neighboring rows in the
 c     #                 y-like direction
 c     #    aux2(:,:,1) and aux2(:,:,3) are neighboring rows in the 
 c     #                z-like direction
-c
-c     aux1,aux2,aux3 : Hilfsfelder (Geschwindigkeiten u,v,w)
-c                     an denselben Zellpositionen wie asdq
 c
 c
 c      C^± ( B^± ( A^± Δq ) )
@@ -73,11 +71,11 @@ c    =============================================================
          enddo
       enddo
 
-c     Bestimme y-like und z-like direction nach clawuser
+c     Determine y-like und z-like direction after clawuser
       y_like = mod(ixyz,3) + 1
       z_like = mod(ixyz+1,3) + 1
 
-c     Bestimme transversale Richtung wie in rpt3
+c     Determine transverse direction like in rpt3
       if (icoor .eq. 2) then
          iuvw = y_like
       else
