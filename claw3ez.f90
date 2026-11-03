@@ -6,7 +6,7 @@
 !     uvw: Cell-averaged fluid velocity components
 !     aux: Auxiliary array for the Riemann solvers
 !     phi: Scalar potential for the projection method
-!     work: Workspace for temporary arrays
+
 
       implicit double precision (a-h,o-z)
       
