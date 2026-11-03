@@ -29,18 +29,18 @@ c
       enddo
 
 
-c     Bestimme y-like und z-like direction nach clawuser
+c     Determine the two transverse directions after clawuser
       y_like = mod(ixyz,3) + 1
       z_like = mod(ixyz+1,3) + 1
       
-c     Bestimme die tatsächliche Transversalrichtung
+c     Select the transverse direction
       if (icoor .eq. 2) then
          iuvw = y_like
       else
          iuvw = z_like
       endif
       
-
+c     Compute negative and positive transverse fluctuations.
       do i = 2-mbc, mx+mbc
         i1 = i-2+imp 
         do m = 1, meqn
