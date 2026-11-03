@@ -27,12 +27,13 @@
 
       common /restrt_block/ tinitial, iframe
 
+!     Read simulation parameters from claw3ez.data
+
       open(55,file='claw3ez.data',status='old',form='formatted')
       open(10,file='fort.info',status='unknown',form='formatted')
 
-!     # Read the input in standard form from claw3ez.data:
 
-!     domain variables
+!     Read grid dimensions
 
       read(55,*) mx ; read(55,*) my ; read(55,*) mz
 
