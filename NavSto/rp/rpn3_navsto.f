@@ -3,6 +3,8 @@ c     ==================================================================
      &			auxl,auxr,maux,wave,s,amdq,apdq)
 c     ==================================================================
 
+c     Normal Riemann solver for the 3D fluid advection equations
+
       implicit double precision (a-h,o-z)
       dimension wave(1-mbc:maxm+mbc, meqn, mwaves)
       dimension    s(1-mbc:maxm+mbc, mwaves)
