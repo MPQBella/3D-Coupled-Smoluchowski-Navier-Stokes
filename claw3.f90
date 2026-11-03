@@ -4,6 +4,15 @@
                        rpn3_mom,rpt3_mom,rptt3_mom,rpn3_navsto,rpt3_navsto,rptt3_navsto)
 !     =========================================================================================================
 
+
+!     Time integration of the coupled 3D Smoluchowski-Navier-Stokes system
+!
+!     q: Cell-averaged moments of the particle distribution
+!     uvw: Cell-averaged fluid velocity components (u, v, w)
+!     aux: Auxiliary array used by the Riemann solvers
+!     work: Workspace for temporary arrays
+!     dt: Time-step size
+
       implicit double precision (a-h,o-z)
       external rpn3_mom, rpt3_mom, rptt3_mom
       external rpn3_navsto, rpt3_navsto, rptt3_navsto
@@ -14,7 +23,6 @@
       dimension  uvw_old(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, mvel)
             
       dimension  aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, *)
-      dimension  phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc)
       
       dimension work(mwork)
       dimension mthlim1(mwaves1), mthlim2(mwaves2)
@@ -135,7 +143,7 @@
       mwork1 = mwork   - mused                ! remaining space (passed to step3)
       
 !     -----------
-!     # main loop
+!     Main time-stepping loop.
 !     -----------
 
       if ( maxn .eq. 0 ) go to 900
@@ -185,8 +193,10 @@
          
          call bc3(maxmx,maxmy,maxmz,meqn,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,q,maux,aux,told,dt,mthbc)
 
-! #####  Navier-Stokes: Depends only on first moment ######################
-		
+!  ---
+!       Navier-Stokes: Depends only on first moment
+!       Solve the Navier-Stokes equations for half a time step.		
+!  ---
          call navsto(maxmx,maxmy,maxmz,mvel,mwaves2,mbc,mx,my,mz,q(:,:,:,1),uvw,xlower,ylower,zlower,dx,dy,dz, &
                      dt/2,cflv,nv,method,mthlim2,mthbc,work,mwork,info,rpn3_navsto,rpt3_navsto,rptt3_navsto)
 
@@ -276,7 +286,7 @@
            
          endif
          
-! #####  Navier-Stokes ######################
+!        Solve the Navier-Stokes equations for half a time step.
 
          call navsto(maxmx,maxmy,maxmz,mvel,mwaves2,mbc,mx,my,mz,q(:,:,:,1),uvw,xlower,ylower,zlower,dx,dy,dz, &
                      dt/2,cflv,nv,method,mthlim2,mthbc,work,mwork,info,rpn3_navsto,rpt3_navsto,rptt3_navsto)
