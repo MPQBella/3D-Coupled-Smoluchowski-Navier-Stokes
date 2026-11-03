@@ -66,6 +66,15 @@ The mathematical model is based on the work of Helzel and Tzavaras on the sedime
 
 - [Helzel and Tzavaras – Sedimentation of Rod-Like Particles](https://doi.org/10.48550/arXiv.1510.03235)
 
-The numerical implementation uses the [Clawpack wave-propagation framework](https://www.clawpack.org/).
+The numerical implementation uses the wave-propagation method described by LeVeque.
+
+- [LeVeque (2002) – Finite Volume Methods for Hyperbolic Problems](https://www.clawpack.org/fvmhp_materials/)
+
+The numerical solution of the incompressible Navier–Stokes equations is based on the high-resolution method described by Lee.
+
+- [Lee (2010) – A Class of High-Resolution Algorithms for Incompressible Flows](https://doi.org/10.1016/j.compfluid.2010.01.012)
+
+The implementation is based on the Clawpack framework.
+- [Clawpack wave-propagation framework](https://www.clawpack.org/).
 
 
