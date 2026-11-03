@@ -27,12 +27,9 @@
       dimension apdq(1-mbc:maxm+mbc, meqn)
       dimension auxl(1-mbc:maxm+mbc, maux)
       dimension auxr(1-mbc:maxm+mbc, maux)
-      
-      double precision :: sm(mwaves), sp(mwaves)
 
 
 !     local arrays
-!     ------------
 
       integer, parameter :: n = 6
       dimension delta(n)
@@ -145,7 +142,7 @@
 
       end if
 
-       ! compute the leftgoing and rightgoing flux differences:
+       ! Compute left-going and right-going fluctuations.
         do 222 i = 2-mbc, mx+mbc
           do  m=1,meqn
             amdq(i,m) = 0.d0
