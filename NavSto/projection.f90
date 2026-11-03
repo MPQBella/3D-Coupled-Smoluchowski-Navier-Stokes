@@ -1,5 +1,11 @@
       subroutine projection(maxmx,maxmy,maxmz,mbc,mx,my,mz,xlower,ylower,zlower,maux,mvel,dx,dy,dz,dt,told,uvw,aux,mthbc,phi)
-     
+
+!     Projection method for the 3D incompressible Navier-Stokes equations
+!
+!     uvw: Cell-averaged fluid velocity components (u, v, w)
+!     aux: Face-centered velocity components
+!     phi: Scalar potential used for the velocity correction
+
       integer,          intent(in) :: maxmx, maxmy, maxmz, mbc, mx, my, mz
       double precision, intent(in) :: xlower,ylower,zlower
       integer,          intent(in) :: maux, mvel, mthbc(6)
@@ -71,21 +77,16 @@
           do i = 1, mx  
          
             fn = 2*( (k-1)*mx*my + (j-1)*mx + i ) - 1
-            
             div = 2/dx**2 * ( Dcos(pi2*(i-1)/mx) - 1 ) &
                 + 2/dy**2 * ( Dcos(pi2*(j-1)/my) - 1 ) &
                 + 2/dz**2 * ( Dcos(pi2*(k-1)/mz) - 1 ) 
                 
             if ( dabs(div) .le. 1d-15 ) then 
-            
                dU(fn  ) = 0d0
                dU(fn+1) = 0d0
-               
             else
-            
                dU(fn  ) = dU(fn  ) / div
-               dU(fn+1) = dU(fn+1) / div
-               
+               dU(fn+1) = dU(fn+1) / div 
             endif
             
           enddo   
@@ -97,11 +98,8 @@
       do k = 1, mz
         do j = 1, my    
           do i = 1, mx  
-         
             fn = 2*( (k-1)*mx*my + (j-1)*mx + i ) - 1
-
             phi_dummy(i,j,k,1) = dU(fn) / (mx*my*mz)
-            
           enddo   
         enddo
       enddo
@@ -120,7 +118,7 @@
       do k = 1, mz
         do j = 1, my    
           do i = 1, mx 
-         
+          
             aux(i,j,k,1) = aux(i,j,k,1) - ( phi(i,j,k) - phi(i-1,j  ,k  ) )/dx
             aux(i,j,k,2) = aux(i,j,k,2) - ( phi(i,j,k) - phi(i  ,j-1,k  ) )/dy
             aux(i,j,k,3) = aux(i,j,k,3) - ( phi(i,j,k) - phi(i  ,j  ,k-1) )/dz
