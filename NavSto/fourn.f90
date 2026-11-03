@@ -1,5 +1,7 @@
 subroutine fourn(data, nn, ndim, isign)
 
+! Compute a multidimensional Fast Fourier Transform (FFT).
+
    implicit none
 
    integer, intent(in) :: ndim
