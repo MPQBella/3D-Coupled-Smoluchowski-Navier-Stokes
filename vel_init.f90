@@ -2,7 +2,7 @@
        subroutine vel_init(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux)
 !     ====================================================================================================
 
-!     # Set initial conditions for velocities
+!      Set initial conditions for velocities
 
        integer,          intent(in) :: maxmx, maxmy, maxmz, mvel, mbc, mx, my, mz, maux
        double precision, intent(in) :: xlower, ylower, zlower, dx, dy, dz
