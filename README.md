@@ -24,12 +24,13 @@ The implementation is based on the Clawpack framework.
 
 The coupled system is solved numerically using the following methods:
 
+- **Strang splitting:** Combination of the different numerical steps.
 - **Finite volume method:** Spatial discretization of the transport equations.
 - **Wave-propagation method:** Numerical solution of the hyperbolic transport terms.
 - **Riemann solvers:** Computation of wave speeds and wave propagation in three spatial directions.
 - **Crank–Nicolson method:** Time discretization of the diffusion terms.
 - **Projection method:** Enforcement of the incompressibility condition.
-- **Strang splitting:** Combination of the different numerical steps.
+
 
 ## Requirements
 
