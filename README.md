@@ -9,7 +9,7 @@ The implementation is based on the Clawpack framework.
 ## File Overview
 
 - `driver.f90`, `claw3ez.f90`, `claw3.f90`:  Main routines for initializing and running the coupled 3D simulation.
-- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including pressure projection, diffusion, and Riemann solvers.
+- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including projection method, diffusion, and Riemann solvers.
 - `Mom/`: Moment equations for the particle orientation distribution, source terms, Riemann solvers, and associated matrices.
 - `clawlib/`: Supporting routines based on the Clawpack wave-propagation framework.
 - `matlab/`: MATLAB routines for visualization and post-processing.
