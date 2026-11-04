@@ -27,9 +27,12 @@
       dimension apdq(1-mbc:maxm+mbc, meqn)
       dimension auxl(1-mbc:maxm+mbc, maux)
       dimension auxr(1-mbc:maxm+mbc, maux)
+      
+      double precision :: sm(mwaves), sp(mwaves)
 
 
 !     local arrays
+!     ------------
 
       integer, parameter :: n = 6
       dimension delta(n)
@@ -40,119 +43,73 @@
       common /RandRinvC/ R_C(n,n), Rinv_C(n,n)
       common /Evalue/    Ew_A(n), Ew_B(n), Ew_C(n)
 
-!     Decompose the jump in q into characteristic waves.
+!     split the jump in q at each interface into waves
+!     find a1 to a6, the coefficients of the 6 eigenvectors:
 
       ! for x direction
 
       if (ixyz == 1) then
-        do 20 i = 2-mbc, mx+mbc
-          do m = 1, meqn
-            delta(m) = ql(i,m) - qr(i-1,m)
-          enddo
-
-
-        do k = 1, meqn
-          a(k) = 0.0d0
-          do j = 1, meqn
-            a(k) = a(k) + Rinv_A(k,j) * delta(j)
-          end do
-        end do
-
-
-       ! Compute the waves
-        do k = 1, meqn 
-          do j = 1, mwaves
-            wave(i,k,j) = a(j) * R_A(k,j)
-          end do
-        end do
-
-       ! Compute the speeds      
-        do mw = 1,mwaves
-          uface = auxr(i,1)    
-          s(i,mw) = Ew_A(mw) + uface
-        end do
-
-
-   20    continue
-
-
-  
+      
+        call riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R_A,Rinv_A,EW_A,wave,s) ! s. below
+          
       ! for y direction
 
-      else if (ixyz == 2) then
-        do 21 i = 2-mbc, mx+mbc
-          do m = 1, meqn
-            delta(m) = ql(i, m) - qr(i-1, m)
-          end do
-  
-        do k = 1, meqn
-          a(k) = 0.0d0
-          do j = 1, meqn
-            a(k) = a(k) + Rinv_B(k,j) * delta(j) 
-          end do
-        end do
-
-       ! Compute the waves
-        do k = 1, meqn 
-          do j = 1, mwaves
-            wave(i,k,j) = a(j) * R_B(k,j)
-          end do
-        end do
-
-       ! Compute the speeds      
-        do mw = 1,mwaves
-          vface = auxr(i,2)
-          s(i,mw) = Ew_B(mw) + vface
-        end do
-
-   21    continue
-
+      elseif (ixyz == 2) then
       
-   ! for z direction
+        call riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R_B,Rinv_B,EW_B,wave,s)
+    
+      ! for z direction
 
-      else if (ixyz == 3) then
-        do 22 i = 2-mbc, mx+mbc
-          do m = 1, meqn
-            delta(m) = ql(i, m) - qr(i-1, m)
-          end do
-  
-        do k = 1, meqn
-          a(k) = 0.0d0
-          do j = 1, meqn
-            a(k) = a(k) + Rinv_C(k,j) * delta(j) 
-          end do
-        end do
+      elseif (ixyz == 3) then
+      
+        call riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R_C,Rinv_C,EW_C,wave,s)
 
-       ! Compute the waves
-        do k = 1, meqn 
-          do j = 1, mwaves
-            wave(i,k,j) = a(j) * R_C(k,j)
-          end do
-        end do
+      endif
 
-       ! Compute the speeds      
-        do mw = 1,mwaves
-          wface = auxr(i,3)
-          s(i,mw) = Ew_C(mw) + wface
-        end do
+     ! compute the leftgoing and rightgoing flux differences:
 
-   22    continue
+      amdq = 0d0 ; apdq = 0d0
 
+      do i = 2-mbc, mx+mbc 
+             
+        sm = min(s(i,:),0.d0)
+        sp = max(s(i,:),0.d0)
 
-      end if
+        amdq(i,:) = matmul(wave(i,:,:), sm)
+        apdq(i,:) = matmul(wave(i,:,:), sp)     
+               
+      enddo    
+   
+      return
+      end
+           
+      subroutine riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R,Rinv,lambda,wave,s)
+      
+      implicit none
+      
+      integer, intent(in) :: mx, maxm, mbc, meqn, mwaves,ixyz, maux 
+      double precision, intent(in) :: ql(1-mbc:maxm+mbc, meqn)
+      double precision, intent(in) :: qr(1-mbc:maxm+mbc, meqn)
+      double precision, intent(in) :: auxl(1-mbc:maxm+mbc, maux)
+      
+      double precision, intent(in) :: R(meqn,meqn), Rinv(meqn,meqn), lambda(mwaves)
+      
+      double precision, intent(out) :: wave(1-mbc:maxm+mbc, meqn, mwaves)
+      double precision, intent(out) :: s(1-mbc:maxm+mbc, mwaves)
 
-       ! Compute left-going and right-going fluctuations.
-        do 222 i = 2-mbc, mx+mbc
-          do  m=1,meqn
-            amdq(i,m) = 0.d0
-            apdq(i,m) = 0.d0
-            do mw=1, mwaves
-               amdq(i,m) =amdq(i,m) +min(s(i,mw),0.d0)*wave(i,m,mw)
-               apdq(i,m) =apdq(i,m) +max(s(i,mw),0.d0)*wave(i,m,mw)
-            enddo
-          enddo   
-  222       continue
-  
+      double precision a(meqn), delta(meqn)
+      integer i
+      
+      do i = 2-mbc, mx+mbc
+                   
+        delta = ql(i,:) - qr(i-1,:)
+        
+        a = matmul(Rinv,delta)
+
+        wave(i,:,:) = spread(a,1,meqn) * R
+        s(i,:) = lambda + auxl(i,ixyz)
+          
+      enddo
         
       return 
       end 

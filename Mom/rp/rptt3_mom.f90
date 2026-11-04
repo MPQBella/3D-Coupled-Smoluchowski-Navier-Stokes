@@ -1,9 +1,8 @@
-!     ====================================================================================================================
       subroutine rptt3_mom(ixyz,icoor,maxm,meqn,mwaves,mbc,mx,ql,qr,aux1,aux2,aux3,maux,imp,impt,bsasdq,cmbsasdq,cpbsasdq)
-!     ====================================================================================================================
 
 !     Double transverse Riemann solver.
 !     This routine performs the transverse splitting of flux differences.
+!     See comments below for details.
 
       implicit double precision (a-h,o-z)
       dimension       ql(1-mbc:maxm+mbc, meqn)
@@ -25,169 +24,123 @@
       common /RandRinvC/ R_C(n,n), Rinv_C(n,n)
       common /Evalue/ Ew_A(n), Ew_B(n), Ew_C(n)
       
+!     # set iuvw = 1 for u, 2 for v, 3 for w component of velocity
+!     # depending on transverse direction:
 
-!     Initialize output arrays to zero.
-      do i = 2 - mbc, mx + mbc
-         do m = 1, meqn
-            cmbsasdq(i,m) = 0.d0
-            cpbsasdq(i,m) = 0.d0
-         end do
-      end do
+      iuvw = ixyz + icoor - 1
+      if ( iuvw .gt. 3 ) iuvw = iuvw - 3
+      
+!     .....................................................
+!     Case 1: ixyz = 1, icoor = 2: slice is in x, split in y -> use B 
+!     .....................................................
+      if     (ixyz == 1 .and. icoor == 2) then
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux2,aux3,maux,imp,impt,iuvw,icoor,R_B,Rinv_B,Ew_B,cmbsasdq,cpbsasdq)
 
+!     .....................................................
+!     Case 2: ixyz = 1, icoor = 3: slice is in x, split in z -> use C
+!     .....................................................
+      elseif (ixyz == 1 .and. icoor == 3) then
 
-!     Case 1: ixyz = 1 
-      if (ixyz == 1) then
+      if     ( impt .eq. 1 ) then
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux1,aux1,maux,imp,impt,iuvw,icoor,R_C,Rinv_C,Ew_C,cmbsasdq,cpbsasdq)
+        
+      elseif ( impt .eq. 2 ) then  
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux3,aux3,maux,imp,impt,iuvw,icoor,R_C,Rinv_C,Ew_C,cmbsasdq,cpbsasdq)
 
-         if (icoor == 2) then
-!           splitting in y-direction  -> use Ew_B
-            do i = 2 - mbc, mx + mbc
-               do k = 1, meqn
-                  beta(k) = 0.d0
-                  do j = 1, meqn
-                     beta(k) = beta(k) + Rinv_B(k,j) * bsasdq(i,j)
-                  end do
-               end do
+      endif
+!     ..........................................................
+!     Case 3: ixyz = 2, icoor = 2: slice is in y, split in z -> use C
+!     ..........................................................
+      elseif (ixyz == 2 .and. icoor == 2) then
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux2,aux3,maux,imp,impt,iuvw,icoor,R_C,Rinv_C,Ew_C,cmbsasdq,cpbsasdq)
 
-               do m = 1, meqn
-                 do mw = 1, mwaves
-                     vface = aux2(i,2,imp)
-                     speed = Ew_B(mw) + vface
-                     if (speed < 0.d0) then
-                        cmbsasdq(i,m) = cmbsasdq(i,m)+ speed*beta(mw)*R_B(m,mw)
-                     else
-                        cpbsasdq(i,m) = cpbsasdq(i,m)+ speed*beta(mw)*R_B(m,mw)
-                     end if
-                  end do
-               end do
-            end do
+!     .....................................................
+!     Case 4: ixyz = 2, icoor = 3: slice is in y, split in x -> use A
+!     .....................................................
+      elseif (ixyz == 2 .and. icoor == 3) then
+      
+      if     ( impt .eq. 1 ) then
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux1,aux1,maux,imp,impt,iuvw,icoor,R_A,Rinv_A,Ew_A,cmbsasdq,cpbsasdq)
+        
+      elseif ( impt .eq. 2 ) then  
+        
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux3,aux3,maux,imp,impt,iuvw,icoor,R_A,Rinv_A,Ew_A,cmbsasdq,cpbsasdq)
+        
+      endif  
+!     ..........................................................
+!     Case 5: ixyz = 3, icoor = 2: slice is in z, split in x -> use A
+!     ..........................................................
+      elseif (ixyz == 3 .and. icoor == 2) then
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux2,aux3,maux,imp,impt,iuvw,icoor,R_A,Rinv_A,Ew_A,cmbsasdq,cpbsasdq)
 
-         else if (icoor == 3) then
-!           splitting in z-direction -> use Ew_C
-            do i = 2 - mbc, mx + mbc
-               do k = 1, meqn
-                  beta(k) = 0.d0
-                  do j = 1, meqn
-                     beta(k) = beta(k) + Rinv_C(k,j) * bsasdq(i,j)
-                  end do
-               end do
+!     .....................................................
+!     Case 6: ixyz = 3, icoor = 3: slice is in z, split in y -> use B
+!     .....................................................
+      elseif (ixyz == 3 .and. icoor == 3) then
+      
+      if     ( impt .eq. 1 ) then
+      
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux1,aux1,maux,imp,impt,iuvw,icoor,R_B,Rinv_B,Ew_B,cmbsasdq,cpbsasdq)
+        
+      elseif ( impt .eq. 2 ) then  
+        
+        call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux3,aux3,maux,imp,impt,iuvw,icoor,R_B,Rinv_B,Ew_B,cmbsasdq,cpbsasdq)
+        
+      endif  
+        
+      endif
 
-               do m = 1, meqn
-                  do mw = 1, mwaves
-                     wface = aux3(i,3,imp)
-                     speed = Ew_C(mw) + wface
-                     if (speed < 0.d0) then
-                        cmbsasdq(i,m) = cmbsasdq(i,m)+ speed*beta(mw)*R_C(m,mw)
-                     else
-                        cpbsasdq(i,m) = cpbsasdq(i,m)+ speed*beta(mw)*R_C(m,mw)
-                     end if
-                  end do
-               end do
-            end do
-         end if
+      return
+      end
+      
+      subroutine riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,auxm,auxp,maux,imp,impt,iuvw,icoor,R,Rinv,lambda,cmbsasdq,cpbsasdq)
+      
+      implicit none
+      
+      integer, intent(in) :: mx, maxm, mbc, meqn, mwaves, maux, imp, impt, iuvw, icoor    
+      double precision, intent(in) :: bsasdq(1-mbc:maxm+mbc, meqn)
+      double precision, intent(in) :: auxm(1-mbc:maxm+mbc, maux,3)
+      double precision, intent(in) :: auxp(1-mbc:maxm+mbc, maux,3)
+      
+      double precision, intent(in) :: R(meqn,meqn), Rinv(meqn,meqn), lambda(mwaves)
+      
+      double precision, intent(out) :: cmbsasdq(1-mbc:maxm+mbc,meqn), cpbsasdq(1-mbc:maxm+mbc,meqn)
 
+      double precision beta(mwaves), beta_minus(mwaves), beta_plus(mwaves)
+      integer i, i1
+      
+      integer im, ip, i_mat(2:3,1:2,1:2) ! Index-Matrix
+      
+      i_mat(2,1,:) = (/1,1/) ; i_mat(2,2,:) = (/3,3/) 
+      i_mat(3,1,:) = (/2,3/) ; i_mat(3,2,:) = (/2,3/) 
+      
+      im = i_mat(icoor,impt,1) ; ip = i_mat(icoor,impt,2)
+      
+      cmbsasdq = 0d0 ; cpbsasdq = 0d0
+      
+      do i = 2-mbc, mx+mbc
+      
+        i1 = i - 2 + imp
+      
+        ! Compute beta  = Rinv* asdq
 
-!     Case 2: ixyz = 2 
-      else if (ixyz == 2) then
+        beta = matmul(Rinv, bsasdq(i,:))
 
-         if (icoor == 2) then
-!           splitting in z-direction -> use Ew_C
-            do i = 2 - mbc, mx + mbc
-               do k = 1, meqn
-                  beta(k) = 0.d0
-                  do j = 1, meqn
-                     beta(k) = beta(k) + Rinv_C(k,j) * bsasdq(i,j)
-                  end do
-               end do
+        ! Split the transverse fluctuations into up-going and down-going parts
+        
+        beta_minus = min(lambda + auxm(i1,iuvw,im),0.d0) * beta
+        beta_plus  = max(lambda + auxp(i1,iuvw,ip),0.d0) * beta
 
-               do m = 1, meqn
-                  do mw = 1, mwaves
-                     wface = aux3(i,3,imp)
-                     speed = Ew_C(mw) + wface
-                     if (speed < 0.d0) then
-                        cmbsasdq(i,m) = cmbsasdq(i,m)+ speed*beta(mw)*R_C(m,mw)
-                     else
-                        cpbsasdq(i,m) = cpbsasdq(i,m)+ speed*beta(mw)*R_C(m,mw)
-                     end if
-                  end do
-               end do
-            end do
-
-         else if (icoor == 3) then
-!           splitting in x-direction -> use Ew_A
-            do i = 2 - mbc, mx + mbc
-               do k = 1, meqn
-                  beta(k) = 0.d0
-                  do j = 1, meqn
-                     beta(k) = beta(k) + Rinv_A(k,j) * bsasdq(i,j)
-                  end do
-               end do
-
-               do m = 1, meqn
-                  do mw = 1, mwaves
-                     uface = aux1(i,1,imp)
-                     speed = Ew_A(mw) + uface
-                     if (speed < 0.d0) then
-                        cmbsasdq(i,m) = cmbsasdq(i,m)+ speed*beta(mw)*R_A(m,mw)
-                     else
-                        cpbsasdq(i,m) = cpbsasdq(i,m)+ speed*beta(mw)*R_A(m,mw)
-                     end if
-                  end do
-               end do
-            end do
-         end if
-
-
-!     Case 3: ixyz = 3 
-      else if (ixyz == 3) then
-
-         if (icoor == 2) then
-!           splitting in x-direction  -> use Ew_A
-            do i = 2 - mbc, mx + mbc
-               do k = 1, meqn
-                  beta(k) = 0.d0
-                  do j = 1, meqn
-                     beta(k) = beta(k) + Rinv_A(k,j) * bsasdq(i,j)
-                  end do
-               end do
-
-               do m = 1, meqn
-                  do mw = 1, mwaves
-                     uface = aux1(i,1,imp)
-                     speed = Ew_A(mw) + uface
-                     if (speed < 0.d0) then
-                        cmbsasdq(i,m) = cmbsasdq(i,m)+ speed*beta(mw)*R_A(m,mw)
-                     else
-                        cpbsasdq(i,m) = cpbsasdq(i,m)+ speed*beta(mw)*R_A(m,mw)
-                     end if
-                  end do
-               end do
-            end do
-
-         else if (icoor == 3) then
-!           splitting in y-direction -> use Ew_B
-            do i = 2 - mbc, mx + mbc
-               do k = 1, meqn
-                  beta(k) = 0.d0
-                  do j = 1, meqn
-                     beta(k) = beta(k) + Rinv_B(k,j) * bsasdq(i,j)
-                  end do
-               end do
-
-               do m = 1, meqn
-                  do mw = 1, mwaves
-                     vface = aux2(i,2,imp)
-                     speed = Ew_B(mw) + vface
-                     if (speed < 0.d0) then
-                        cmbsasdq(i,m) = cmbsasdq(i,m)+ speed*beta(mw)*R_B(m,mw)
-                     else
-                        cpbsasdq(i,m) = cpbsasdq(i,m)+ speed*beta(mw)*R_B(m,mw)
-                     end if
-                  end do
-               end do
-            end do
-         end if
-
-      end if
+        cmbsasdq(i,:) = matmul(R, beta_minus)
+        cpbsasdq(i,:) = matmul(R, beta_plus)
+        
+      enddo
         
       return 
       end 
