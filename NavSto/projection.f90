@@ -148,8 +148,6 @@
           enddo  
         enddo    
       enddo 
-      
-      write(6,*) "div = ", div
-      
+         
       return    
       end
