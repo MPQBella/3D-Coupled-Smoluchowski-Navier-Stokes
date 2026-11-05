@@ -149,54 +149,9 @@
       
       call bc3(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux,told,dt,mthbc)
       
-!   ################ CFL check ###########################           
-                    
-!   # check to see if the Courant number was too large:
 
-!      if ( cfl .le. cflv(1) ) then
-
-!        cflmax = dmax1(cfl,cflmax) ! accept this step
-              
-!      else
-         
-!   # Reject this step.  Reset q to qwork from previous time:
-!   # Note that i0qwrk2 points to work space where previous
-!   # solution is stored in all cases method(5) = 0,1, or 2. 
-           
-!        call copy3(maxmx,maxmy,maxmz,mvel,mbc,work(i0qwrk2),uvw)
-           
-!        if ( method(4) .eq. 1 ) then
-           
-!   # verbose mode
-
-!          write(6,602)
-!  602     format('CLAW3 rejecting step... Courant number too large')
-  
-!        endif
-
-!        if ( method(1) .eq. 1 ) then
-           
-!   # if variable dt, go back and take a smaller step.
-
-!          dt = dmin1(dtv(2), dt * cflv(2)/cfl)
-            
-!          return
-                  
-!        else
-           
-!   # if fixed dt, give up and return
-
-!          cflmax = dmax1(cfl,cflmax)
-             
-!          return
-                  
-!        endif
-           
-!      endif
-        
 !   ######################################################         
 
-!     # claw3 step is accepted
 !     # now apply source terms:
 
 !     Nochmal Wärmeleitung dt/2
