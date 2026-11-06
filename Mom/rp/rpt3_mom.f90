@@ -76,28 +76,24 @@
 !     Case 1: ixyz = 1, icoor = 2: slice is in x, split in y -> use B 
 !     .....................................................
       if     (ixyz == 1 .and. icoor == 2) then
-      
         call riemann_t(mx,maxm,mbc,meqn,mwaves,asdq,aux2,aux3,maux,imp,iuvw,icoor,R_B,Rinv_B,Ew_B,bmasdq,bpasdq)
 
 !     .....................................................
 !     Case 2: ixyz = 1, icoor = 3: slice is in x, split in z -> use C
 !     .....................................................
       elseif (ixyz == 1 .and. icoor == 3) then
-
         call riemann_t(mx,maxm,mbc,meqn,mwaves,asdq,aux2,aux2,maux,imp,iuvw,icoor,R_C,Rinv_C,Ew_C,bmasdq,bpasdq)
 
 !     ..........................................................
 !     Case 3: ixyz = 2, icoor = 2: slice is in y, split in z -> use C
 !     ..........................................................
       elseif (ixyz == 2 .and. icoor == 2) then
-      
         call riemann_t(mx,maxm,mbc,meqn,mwaves,asdq,aux2,aux3,maux,imp,iuvw,icoor,R_C,Rinv_C,Ew_C,bmasdq,bpasdq)
 
 !     .....................................................
 !     Case 4: ixyz = 2, icoor = 3: slice is in y, split in x -> use A
 !     .....................................................
       elseif (ixyz == 2 .and. icoor == 3) then
-      
         call riemann_t(mx,maxm,mbc,meqn,mwaves,asdq,aux2,aux2,maux,imp,iuvw,icoor,R_A,Rinv_A,Ew_A,bmasdq,bpasdq)
 
 !     ..........................................................
@@ -111,7 +107,6 @@
 !     Case 6: ixyz = 3, icoor = 3: slice is in z, split in y -> use B
 !     .....................................................
       elseif (ixyz == 3 .and. icoor == 3) then
-      
         call riemann_t(mx,maxm,mbc,meqn,mwaves,asdq,aux2,aux2,maux,imp,iuvw,icoor,R_B,Rinv_B,Ew_B,bmasdq,bpasdq)
 
       endif
@@ -138,11 +133,9 @@
       bmasdq = 0d0 ; bpasdq = 0d0
 
       do i = 2-mbc, mx+mbc
-      
         i1 = i - 2 + imp
 
         ! Compute beta  = Rinv* asdq
-
         beta = matmul(Rinv, asdq(i,:))
 
         ! Split the transverse fluctuations into up-going and down-going parts
@@ -154,6 +147,5 @@
         bpasdq(i,:) = matmul(R, beta_plus)
         
       enddo
-        
       return 
       end 
