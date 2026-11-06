@@ -44,24 +44,20 @@
       common /Evalue/    Ew_A(n), Ew_B(n), Ew_C(n)
 
 !     split the jump in q at each interface into waves
-!     find a1 to a6, the coefficients of the 6 eigenvectors:
 
       ! for x direction
 
       if (ixyz == 1) then
-      
         call riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R_A,Rinv_A,EW_A,wave,s) ! s. below
           
       ! for y direction
 
       elseif (ixyz == 2) then
-      
         call riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R_B,Rinv_B,EW_B,wave,s)
     
       ! for z direction
 
       elseif (ixyz == 3) then
-      
         call riemann_n(mx,maxm,mbc,meqn,mwaves,ixyz,ql,qr,auxl,maux,R_C,Rinv_C,EW_C,wave,s)
 
       endif
@@ -71,13 +67,11 @@
       amdq = 0d0 ; apdq = 0d0
 
       do i = 2-mbc, mx+mbc 
-             
         sm = min(s(i,:),0.d0)
         sp = max(s(i,:),0.d0)
 
         amdq(i,:) = matmul(wave(i,:,:), sm)
-        apdq(i,:) = matmul(wave(i,:,:), sp)     
-               
+        apdq(i,:) = matmul(wave(i,:,:), sp)         
       enddo    
    
       return
@@ -100,16 +94,11 @@
       double precision a(meqn), delta(meqn)
       integer i
       
-      do i = 2-mbc, mx+mbc
-                   
+      do i = 2-mbc, mx+mbc         
         delta = ql(i,:) - qr(i-1,:)
-        
         a = matmul(Rinv,delta)
-
         wave(i,:,:) = spread(a,1,meqn) * R
-        s(i,:) = lambda + auxl(i,ixyz)
-          
+        s(i,:) = lambda + auxl(i,ixyz)  
       enddo
-        
       return 
       end 
