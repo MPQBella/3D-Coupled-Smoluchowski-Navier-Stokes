@@ -34,7 +34,6 @@
 !     Case 1: ixyz = 1, icoor = 2: slice is in x, split in y -> use B 
 !     .....................................................
       if     (ixyz == 1 .and. icoor == 2) then
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux2,aux3,maux,imp,impt,iuvw,icoor,R_B,Rinv_B,Ew_B,cmbsasdq,cpbsasdq)
 
 !     .....................................................
@@ -43,19 +42,14 @@
       elseif (ixyz == 1 .and. icoor == 3) then
 
       if     ( impt .eq. 1 ) then
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux1,aux1,maux,imp,impt,iuvw,icoor,R_C,Rinv_C,Ew_C,cmbsasdq,cpbsasdq)
-        
       elseif ( impt .eq. 2 ) then  
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux3,aux3,maux,imp,impt,iuvw,icoor,R_C,Rinv_C,Ew_C,cmbsasdq,cpbsasdq)
-
       endif
 !     ..........................................................
 !     Case 3: ixyz = 2, icoor = 2: slice is in y, split in z -> use C
 !     ..........................................................
       elseif (ixyz == 2 .and. icoor == 2) then
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux2,aux3,maux,imp,impt,iuvw,icoor,R_C,Rinv_C,Ew_C,cmbsasdq,cpbsasdq)
 
 !     .....................................................
@@ -64,19 +58,14 @@
       elseif (ixyz == 2 .and. icoor == 3) then
       
       if     ( impt .eq. 1 ) then
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux1,aux1,maux,imp,impt,iuvw,icoor,R_A,Rinv_A,Ew_A,cmbsasdq,cpbsasdq)
-        
       elseif ( impt .eq. 2 ) then  
-        
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux3,aux3,maux,imp,impt,iuvw,icoor,R_A,Rinv_A,Ew_A,cmbsasdq,cpbsasdq)
-        
       endif  
 !     ..........................................................
 !     Case 5: ixyz = 3, icoor = 2: slice is in z, split in x -> use A
 !     ..........................................................
       elseif (ixyz == 3 .and. icoor == 2) then
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux2,aux3,maux,imp,impt,iuvw,icoor,R_A,Rinv_A,Ew_A,cmbsasdq,cpbsasdq)
 
 !     .....................................................
@@ -85,13 +74,9 @@
       elseif (ixyz == 3 .and. icoor == 3) then
       
       if     ( impt .eq. 1 ) then
-      
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux1,aux1,maux,imp,impt,iuvw,icoor,R_B,Rinv_B,Ew_B,cmbsasdq,cpbsasdq)
-        
       elseif ( impt .eq. 2 ) then  
-        
         call riemann_tt(mx,maxm,mbc,meqn,mwaves,bsasdq,aux3,aux3,maux,imp,impt,iuvw,icoor,R_B,Rinv_B,Ew_B,cmbsasdq,cpbsasdq)
-        
       endif  
         
       endif
@@ -125,11 +110,9 @@
       cmbsasdq = 0d0 ; cpbsasdq = 0d0
       
       do i = 2-mbc, mx+mbc
-      
         i1 = i - 2 + imp
       
         ! Compute beta  = Rinv* asdq
-
         beta = matmul(Rinv, bsasdq(i,:))
 
         ! Split the transverse fluctuations into up-going and down-going parts
@@ -139,8 +122,6 @@
 
         cmbsasdq(i,:) = matmul(R, beta_minus)
         cpbsasdq(i,:) = matmul(R, beta_plus)
-        
       enddo
-        
       return 
       end 
