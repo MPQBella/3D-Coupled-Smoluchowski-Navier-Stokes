@@ -6,16 +6,12 @@
 
        integer,          intent(in) :: maxmx, maxmy, maxmz, meqn, mbc, mx, my, mz, maux
        double precision, intent(in) :: xlower, ylower, zlower, dx, dy, dz
-       double precision, intent(in) :: aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc,1-mbc:maxmz+mbc, maux)
+       double precision, intent(in) :: aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc,1-mbc:maxmz+mbc, maux) ! Unused interface argument
        
        double precision, intent(out) :: q(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, meqn)
         
        integer i, j, k
        double precision xi, yj, zk
-       double precision xc, yc, zc, fac
-
-       double precision pi2, pi
-       common /compro/  pi2
        
        		
        do i = 1-mbc, mx+mbc
