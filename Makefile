@@ -6,13 +6,6 @@
 #
 #       To compile a single file.f type:          make file.o
 #       (from the application sub-directory)
-#
-#       To compile the lib library files type:    make claw2
-#       (from the claw/clawpack/2d/lib sub-directory)
-#
-#       To combine all source files type:         make program
-#       (from the application sub-directory)
-#       (sometimes easier to debug all in one)
 
 CLAW ?= /gpfs/project/myduo100/claw
 
