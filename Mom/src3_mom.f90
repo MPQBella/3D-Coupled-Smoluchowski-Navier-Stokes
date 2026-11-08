@@ -27,8 +27,6 @@
 !     For Lapack
       integer info 
       integer ipiv(meqn)
-      integer lda
-      integer ldb
 
       dx2 = 2*dx ; dy2 = 2*dy ; dz2 = 2*dz ; 
       
