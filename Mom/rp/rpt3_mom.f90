@@ -56,7 +56,6 @@
 !     Local arrays
 !     ------------
       integer, parameter :: n = 6
-      dimension beta(n) 
 	  
       common /RandRinvA/ R_A(n,n), Rinv_A(n,n)
       common /RandRinvB/ R_B(n,n), Rinv_B(n,n)
