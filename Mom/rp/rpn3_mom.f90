@@ -35,9 +35,7 @@
 !     ------------
 
       integer, parameter :: n = 6
-      dimension delta(n)
-      dimension a(n)
-      
+
       common /RandRinvA/ R_A(n,n), Rinv_A(n,n)
       common /RandRinvB/ R_B(n,n), Rinv_B(n,n)
       common /RandRinvC/ R_C(n,n), Rinv_C(n,n)
