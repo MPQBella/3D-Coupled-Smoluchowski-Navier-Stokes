@@ -154,7 +154,7 @@
 
 !     # now apply source terms:
 
-!     Nochmal Wärmeleitung dt/2
+!     Second half-step of viscous diffusion (dt/2)
  
       if     ( method(5) .eq. 2 ) then
           
