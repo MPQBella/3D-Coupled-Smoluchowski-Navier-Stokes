@@ -3,8 +3,6 @@
       
       integer, parameter :: n = 6 ! Number of Basis functions
       
-      common /comic/ ro, delta
-      common /commain/ iflag
       common /compro/ pi2
       common /comsrc/ eta
       
@@ -39,9 +37,9 @@
 
       pi2 = 8d0*datan(1d0)  ! = 2 * pi
 
-      read(7,*) ro
-      read(7,*) delta
-      read(7,*) iflag            
+      read(7,*) ! skip ro (unused legacy parameter)
+      read(7,*) ! skip delta (unused legacy parameter)
+      read(7,*) ! skip iflag (unused legacy parameter)
       read(7,*) eta
       
       close(7)
