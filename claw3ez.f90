@@ -1,5 +1,5 @@
 !     =================================================================================================================
-      subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,mthlim1,mthlim2,q,uvw,work,aux,phi)
+      subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux,phi)
 !     =================================================================================================================
 
 !     q: Cell-averaged particle moments
@@ -20,7 +20,8 @@
       dimension  phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc)
      
       dimension work(mwork)
-      dimension mthlim1(mwaves1), mthlim2(mwaves2)
+      dimension mthlim1(meqn)
+      integer   mthlim2
 
       dimension method(7), dtv(5), cflv(4), nv(2), mthbc(6)
       dimension tout(100)
@@ -69,23 +70,27 @@
       do i = 1, 7
       
         read(55,*) method(i) 
-
+write(6,*) method(i) 
       enddo
       
-      read(55,*) meqn1 ; read(55,*) mvel1
       
-      read(55,*) mwaves1c
-      read(55,*) (mthlim1(mw), mw=1,mwaves1c)
+      read(55,*) mthlim_moment
+      read(55,*) mthlim_navsto
 
-      read(55,*) mwaves2c
-      read(55,*) (mthlim2(mw), mw=1,mwaves2c)
+      write(6,*) mthlim_moment
+      write(6,*) mthlim_navsto
+      
+      do i = 1, meqn
+         mthlim1(i) = mthlim_moment
+      enddo
 
+      mthlim2 = mthlim_navsto
+      
       read(55,*) t0
       read(55,*) xlower ; read(55,*) xupper
       read(55,*) ylower ; read(55,*) yupper
       read(55,*) zlower ; read(55,*) zupper
 
-      read(55,*) mbc1  
       
       do i = 1, 6
       
@@ -112,35 +117,9 @@
          stop
          
       endif
+ 
       
-      if ( meqn1 .ne. meqn ) then
       
-         write(6,*) '*** ERROR ***  meqn set wrong in input or driver'
-         stop
-         
-      endif
-      
-      if ( mvel1 .ne. mvel ) then
-      
-         write(6,*) '*** ERROR ***  mvel set wrong in input or driver'
-         stop
-         
-      endif
-      
-      if ( mwaves1c .ne. mwaves1 .or. mwaves2c .ne. mwaves2 ) then
-      
-         write(6,*) '*** ERROR ***  mwaves set wrong in input or driver'
-         stop
-         
-      endif
-      
-      if ( mbc1 .ne. mbc ) then
-      
-         write(6,*) '*** ERROR ***  mbc set wrong in input or driver'
-         stop
-         
-      endif
-
 !     check that enough storage has been allocated:
 
       narray = merge(1,2, method(5) .lt. 2 )
@@ -247,7 +226,7 @@
 !        ------------------------------
 
 !        # if outstyle=1 or 2, then nstepout=1 and we output every time
-!        # we reach this point, since claw1 was called for the entire time
+!        # we reach this point, since claw3 was called for the entire time
 !        # increment between outputs.
 
 !        # if outstyle=3 then we only output if we have taken nstepout

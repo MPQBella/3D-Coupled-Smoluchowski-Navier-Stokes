@@ -2,44 +2,74 @@
 
       implicit double precision (a-h,o-z)
 
-!      set parameters for maximum array sizes used in declarations
-!      these must be increased for larger problems
-
-      integer, parameter :: maxmx = 256
-      integer, parameter :: maxmy = 256
-      integer, parameter :: maxmz = 256
-      
-      integer :: mwork
-                         
-      integer, parameter :: mbc  = 2
-      integer, parameter :: meqn = 6
-      integer, parameter :: mvel = 3
-      integer, parameter :: mwaves1 = 6
-      integer, parameter :: mwaves2 = 1
+      integer, parameter :: mbc  = 2    ! Number of ghost cells
+      integer, parameter :: mvel = 3    ! Velocities in x, y and z-direction
+      integer, parameter :: mwaves2 = 1 ! One wave in navier stokes solver
       integer, parameter :: maux = 3
 
-      double precision   q(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, meqn)
-      double precision uvw(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, mvel)
-      
-      double precision aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, maux)
-      double precision phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc)
+      integer :: maxmx, maxmy, maxmz
+      integer :: N_order, meqn, mwaves1, ios, mwork
+      integer :: maxdim, maxmxyz
 
-      integer mthlim1(mwaves1), mthlim2(mwaves2)
+      double precision, allocatable :: q(:,:,:,:)
+      double precision, allocatable :: uvw(:,:,:,:)
+      double precision, allocatable :: aux(:,:,:,:)
+      double precision, allocatable :: phi(:,:,:)
+
       double precision, allocatable :: work(:)
-      
-      integer maxdim, maxmxyz
-      
-      maxdim = max(mvel,meqn)
-      maxmxyz = max(maxmx,maxmy,maxmz)
+
+!     Read grid dimensions from claw3ez.data
+      maxmx = 128
+      maxmy = 128
+      maxmz = 128
+      open(unit=55, file='claw3ez.data', status='old', form='formatted', iostat=ios)
+      if (ios .eq. 0) then
+         read(55, *, iostat=ios) maxmx
+         read(55, *, iostat=ios) maxmy
+         read(55, *, iostat=ios) maxmz
+         close(55)
+      end if
+
+!     Read moment truncation order N from setprob.data
+      N_order = 1
+      open(unit=7, file='setprob.data', status='old', form='formatted', iostat=ios)
+      if (ios .eq. 0) then
+         read(7, *, iostat=ios) N_order
+         close(7)
+         if (ios .ne. 0 .or. N_order .lt. 1 .or. N_order .gt. 7) then
+            write(6,*) 'Warning: Invalid or missing N_order in setprob.data. Defaulting to N=1.'
+            N_order = 1
+         end if
+      else
+         write(6,*) 'Warning: Could not open setprob.data. Defaulting to N=1.'
+      end if
+
+      meqn = (N_order + 1) * (2 * N_order + 1)
+      mwaves1 = meqn  ! Number of waves in moment system == Number of equations
+
+      write(6,'(A,I0,A,I0,A)') 'Driver: Initializing with N = ', N_order, &
+                               ' (meqn = ', meqn, ' moments).'
+
+      allocate(q(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, meqn))
+      allocate(uvw(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, mvel))
+      allocate(aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, maux))
+      allocate(phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc))
+
+      maxdim = max(mvel, meqn)
+      maxmxyz = max(maxmx, maxmy, maxmz)
       
       mwork = (maxmxyz + 2*mbc)*(46*maxdim + mwaves1 + maxdim*mwaves1 + 9*maux + 3) &
-        + 2 * (maxmx + 2*mbc) * (maxmy + 2*mbc)* (maxmz + 2*mbc) * maxdim
+        + 2 * (maxmx + 2*mbc) * (maxmy + 2*mbc) * (maxmz + 2*mbc) * maxdim
 
       allocate(work(mwork))
       
-      call claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,mthlim1,mthlim2,q,uvw,work,aux,phi)
+      call claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux,phi)
 
       deallocate(work)
+      deallocate(phi)
+      deallocate(aux)
+      deallocate(uvw)
+      deallocate(q)
 
       stop 
-      end
+      end program driver

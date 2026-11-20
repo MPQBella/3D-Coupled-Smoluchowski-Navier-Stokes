@@ -11,7 +11,7 @@
        double precision, intent(out) :: q(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, meqn)
         
        integer i, j, k
-       double precision xi, yj, zk
+       double precision xi, yj, zk, r
        
        		
        do i = 1-mbc, mx+mbc
