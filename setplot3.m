@@ -61,11 +61,11 @@ setviews;  % set viewpoints so that view(xSlice), for example, can be used.
 
 
 PlotType = 1;                % type of plot to produce:
-			                 % 1 = pcolor on slices (with optional contours,
-			                 % and isosurfaces)
-			                 % 2 = contour lines in 3d on transparent slices
-			                 % 3 = Schlieren plot on slices
-			                 % 4 = scatter plot of q vs. r
+			      % 1 = pcolor on slices (with optional contours,
+			      % and isosurfaces)
+			      % 2 = contour lines in 3d on transparent slices
+			      % 3 = Schlieren plot on slices
+			      % 4 = scatter plot of q vs. r
 
 mq = 1;                      % which component of q to plot
 UserVariable = 0;            % set to 1 to specify a user-defined variable

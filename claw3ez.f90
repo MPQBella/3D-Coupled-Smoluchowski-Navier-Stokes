@@ -1,11 +1,10 @@
 !     =================================================================================================================
-      subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux,phi)
+      subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux)
 !     =================================================================================================================
 
 !     q: Cell-averaged particle moments
 !     uvw: Cell-averaged fluid velocity components
 !     aux: Auxiliary array for the Riemann solvers
-!     phi: Scalar potential for the projection method
 
 
       implicit double precision (a-h,o-z)
@@ -17,7 +16,6 @@
       dimension uvw(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, mvel)
       
       dimension  aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, maux)
-      dimension  phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc)
      
       dimension work(mwork)
       dimension mthlim1(meqn)
@@ -25,8 +23,6 @@
 
       dimension method(7), dtv(5), cflv(4), nv(2), mthbc(6)
       dimension tout(100)
-
-      common /restrt_block/ tinitial, iframe
 
 !     Read simulation parameters from claw3ez.data
 
@@ -91,7 +87,8 @@ write(6,*) method(i)
       read(55,*) ylower ; read(55,*) yupper
       read(55,*) zlower ; read(55,*) zupper
 
-      
+      read(55,*) mbc1
+
       do i = 1, 6
       
         read(55,*) mthbc(i)
@@ -110,6 +107,13 @@ write(6,*) method(i)
       enddo
 
 !     # These values were passed in, but check for consistency:
+
+      if ( mbc1 .ne. mbc ) then
+      
+         write(6,*) '*** ERROR ***  mbc set wrong in input or driver'
+         stop
+         
+      endif
 
       if ( method(7) .ne. maux ) then
       
@@ -176,19 +180,12 @@ write(6,*) method(i)
 
       call setprob
 
-!     set aux array:
-
-      if ( maux .gt. 0 )  then
-      
-        call setaux(maxmx,maxmy,maxmz,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,maux,aux)
-         
-      endif
-
 !     set initial conditions:
 
       call   q_init(maxmx,maxmy,maxmz,meqn,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,q  ,maux,aux)
       call vel_init(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,uvw,maux,aux)
 
+      iframe = 0
       call out3(maxmx,maxmy,maxmz,meqn,mvel,mbc,mx,my,mz,xlower,ylower,zlower,dx,dy,dz,q,uvw,t0,iframe,aux,maux)
       write(6,601) iframe, t0
 

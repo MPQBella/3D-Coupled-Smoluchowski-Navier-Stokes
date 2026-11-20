@@ -198,7 +198,7 @@
 !       Solve the Navier-Stokes equations for half a time step.		
 !  ---
          call navsto(maxmx,maxmy,maxmz,mvel,mwaves2,mbc,mx,my,mz,q(:,:,:,1),uvw,xlower,ylower,zlower,dx,dy,dz, &
-                     dt/2,cflv,nv,method,mthlim2,mthbc,work,mwork,info,rpn3_navsto,rpt3_navsto,rptt3_navsto)
+                     dt/2,cflv,method,mthlim2,mthbc,work,mwork,info,rpn3_navsto,rpt3_navsto,rptt3_navsto)
 
 ! #########################################################################
 
@@ -289,7 +289,7 @@
 !        Solve the Navier-Stokes equations for half a time step.
 
          call navsto(maxmx,maxmy,maxmz,mvel,mwaves2,mbc,mx,my,mz,q(:,:,:,1),uvw,xlower,ylower,zlower,dx,dy,dz, &
-                     dt/2,cflv,nv,method,mthlim2,mthbc,work,mwork,info,rpn3_navsto,rpt3_navsto,rptt3_navsto)
+                     dt/2,cflv,method,mthlim2,mthbc,work,mwork,info,rpn3_navsto,rpt3_navsto,rptt3_navsto)
 
 ! ###########################################         
 

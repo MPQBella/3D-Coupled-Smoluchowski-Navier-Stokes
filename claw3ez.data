@@ -1,10 +1,10 @@
-16       	mx          = cells in x direction
-16      	my          = cells in y direction
-16        	mz          = cells in z direction
+32       	mx          = cells in x direction
+32      	my          = cells in y direction
+32        	mz          = cells in z direction
 
-7        	nout        = number of output times to print results
+6        	nout        = number of output times to print results
 1        	outstyle    = style of specifying output times
-21.d0    	tfinal      = final time
+18.d0    	tfinal      = final time
 
 0.01d0   	dtv(1)      = initial dt (used in all steps if method(1)=0)
 1.0d99     	dtv(2)      = max allowable dt

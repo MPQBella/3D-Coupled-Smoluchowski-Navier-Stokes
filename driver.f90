@@ -14,7 +14,6 @@
       double precision, allocatable :: q(:,:,:,:)
       double precision, allocatable :: uvw(:,:,:,:)
       double precision, allocatable :: aux(:,:,:,:)
-      double precision, allocatable :: phi(:,:,:)
 
       double precision, allocatable :: work(:)
 
@@ -53,7 +52,6 @@
       allocate(q(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, meqn))
       allocate(uvw(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, mvel))
       allocate(aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, maux))
-      allocate(phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc))
 
       maxdim = max(mvel, meqn)
       maxmxyz = max(maxmx, maxmy, maxmz)
@@ -63,10 +61,9 @@
 
       allocate(work(mwork))
       
-      call claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux,phi)
+      call claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux)
 
       deallocate(work)
-      deallocate(phi)
       deallocate(aux)
       deallocate(uvw)
       deallocate(q)
