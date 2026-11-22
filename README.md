@@ -52,7 +52,7 @@ At runtime, `driver.f90` dynamically allocates memory for $\text{meqn}(N)$, `loa
 #### Grid, Time-Stepping & Boundary Parameters (`claw3ez.data`)
 
 Edit [`claw3ez.data`](claw3ez.data) to configure:
-- Grid resolution `mx`, `my`, `mz` (**must be powers of 2** for the 3D FFT, e.g., `32`, `64`, `128`)
+- Grid resolution `mx`, `my`, `mz` 
 - Domain bounds, output times (`nout`, `tfinal`), CFL limits, and wave limiters (`mthlim_moment`, `mthlim_navsto`)
 - Boundary conditions (`mthbc = 2` for periodic boundaries, required by the 3D FFT)
 
