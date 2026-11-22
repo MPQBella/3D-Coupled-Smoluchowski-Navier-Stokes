@@ -81,42 +81,6 @@ plotclaw3;
 
 ---
 
-## Repository Structure
-
-```text
-3D-Coupled-Smoluchowski-Navier-Stokes/
-├── driver.f90                # Entry point and dynamic workspace allocation
-├── claw3ez.f90               # Parameter I/O and simulation driver
-├── claw3.f90                 # Main time-stepping loop (Strang splitting)
-├── setprob.f90               # Reads setprob.data and loads moment eigensystems
-├── q_init.f90                # Initial conditions for particle moments
-├── vel_init.f90              # Initial conditions for fluid velocity
-├── setprob.data              # Moment order N (1–7) and viscosity eta
-├── claw3ez.data              # Grid, domain, time-stepping, limiter, and BC settings
-├── Makefile                  # Build system with automatic LAPACK/BLAS detection
-├── Mom/                      # Smoluchowski moment equations
-│   ├── moments.i             # Shared eigensystem storage (up to 120 moments)
-│   ├── load_moments.f90      # Runtime eigensystem loader (N = 1..7)
-│   ├── src3_mom.f90          # Implicit Crank–Nicolson drift-diffusion step
-│   ├── matrix_drift_diffusion.f90         # Dispatcher for N = 1..7
-│   ├── matrix_N1_drift_diffusion.f90      # Drift-diffusion matrix (N = 1)
-│   ├── defineAllgMatrixN*_driftdiffusion.f # Drift-diffusion matrices (N = 2..7)
-│   ├── Mat/N=1..7/           # Precomputed eigenvector/eigenvalue matrices
-│   └── rp/                   # Moment Riemann solvers (rpn3, rpt3, rptt3)
-├── NavSto/                   # 3D incompressible Navier–Stokes solver
-│   ├── navsto.f90            # Navier–Stokes Strang-splitting step
-│   ├── projection.f90        # FFT-based pressure projection
-│   ├── div_free_cell_ave.f90 # Divergence-free cell-average velocity update
-│   ├── fourn.f90             # 3D Fast Fourier Transform
-│   ├── src3_navsto.f90       # Viscous diffusion and buoyancy source step
-│   └── rp/                   # Navier–Stokes Riemann solvers
-├── clawlib/                  # Core 3D Clawpack wave-propagation routines
-├── setplot3.m                # MATLAB 3D plotting configuration
-├── afterframe.m              # MATLAB post-frame hook
-└── matlab/                   # Bundled Clawpack MATLAB visualization library
-```
-
----
 
 ## References
 
