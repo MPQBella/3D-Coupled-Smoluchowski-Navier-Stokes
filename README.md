@@ -40,7 +40,7 @@ make
 
 #### Moment Order & Viscosity (`setprob.data`)
 
-Edit [`setprob.data`](setprob.data) to select the moment truncation order $N \in \{1, \dots, 7\}$ and fluid viscosity $\eta$ (**no recompilation required**):
+Edit [`setprob.data`](setprob.data) to select the moment truncation order $N \in \{1, \dots, 7\}$ and fluid viscosity $\eta$:
 
 ```text
 1                N_order (moment truncation order 1 to 7)
