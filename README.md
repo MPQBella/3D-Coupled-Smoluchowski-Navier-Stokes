@@ -22,9 +22,8 @@ The coupled system is solved on a 3D Cartesian grid using:
 
 ## Requirements
 
-- **Fortran Compiler:** `gfortran` (GCC 9 or newer recommended)
+- **Fortran Compiler:** `gfortran` 
 - **Linear Algebra Libraries:** LAPACK and BLAS (`liblapack`, `libblas`)
-- **Build Tool:** GNU `make`
 - **Visualization (optional):** MATLAB (for the bundled Clawpack plotting scripts)
 
 ---
@@ -34,8 +33,7 @@ The coupled system is solved on a 3D Cartesian grid using:
 ### 1. Compile
 
 ```bash
-make clean
-make -j4
+make
 ```
 
 This builds the executable `xclaw` with all eigensystem loaders and drift-diffusion matrices ($N = 1, \dots, 7$) linked in, automatically detecting system LAPACK/BLAS flags.
