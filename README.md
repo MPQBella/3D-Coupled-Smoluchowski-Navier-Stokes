@@ -36,8 +36,6 @@ The coupled system is solved on a 3D Cartesian grid using:
 make
 ```
 
-This builds the executable `xclaw` with all eigensystem loaders and drift-diffusion matrices ($N = 1, \dots, 7$) linked in, automatically detecting system LAPACK/BLAS flags.
-
 ### 2. Configure the Simulation
 
 #### Moment Order & Viscosity (`setprob.data`)
@@ -48,16 +46,6 @@ Edit [`setprob.data`](setprob.data) to select the moment truncation order $N \in
 1                N_order (moment truncation order 1 to 7)
 1.0d-2           eta (viscosity)
 ```
-
-| Order $N$ | Moments ($\text{meqn}$) | Spherical Harmonics Degree | Eigensystem Data | Drift-Diffusion Routine |
-| :---: | :---: | :---: | :--- | :--- |
-| **1** | 6 | $l \le 2$ | `Mom/Mat/N=1/` | `matrix_N1_drift_diffusion` |
-| **2** | 15 | $l \le 4$ | `Mom/Mat/N=2/` | `defineAllgMatrixN2_driftdiffusion` |
-| **3** | 28 | $l \le 6$ | `Mom/Mat/N=3/` | `defineAllgMatrixN3_driftdiffusion` |
-| **4** | 45 | $l \le 8$ | `Mom/Mat/N=4/` | `defineAllgMatrixN4_driftdiffusion` |
-| **5** | 66 | $l \le 10$ | `Mom/Mat/N=5/` | `defineAllgMatrixN5_driftdiffusion` |
-| **6** | 91 | $l \le 12$ | `Mom/Mat/N=6/` | `defineAllgMatrixN6_driftdiffusion` |
-| **7** | 120 | $l \le 14$ | `Mom/Mat/N=7/` | `defineAllgMatrixN7_driftdiffusion` |
 
 At runtime, `driver.f90` dynamically allocates memory for $\text{meqn}(N)$, `load_moments.f90` loads the 9 eigensystem files from `Mom/Mat/N=<N>/`, `claw3ez.f90` broadcasts `mthlim_moment` to all $\text{meqn}$ waves, and `matrix_drift_diffusion.f90` dispatches to the corresponding drift-diffusion routine.
 
