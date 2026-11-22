@@ -6,9 +6,23 @@ This repository contains a high-performance Fortran implementation of a three-di
 
 The particle orientation distribution function $\psi(\mathbf{x}, \mathbf{m}, t)$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $\text{meqn}(N) = (N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$** at runtime without recompilation.
 
+The implementation is based on the Clawpack framework.
 
 ---
+## File Overview
 
+- `driver.f90`, `claw3ez.f90`, `claw3.f90`:  Main routines for initializing and running the coupled 3D simulation.
+- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including projection method, diffusion, and Riemann solvers.
+- `Mom/`: Moment equations for the particle orientation distribution, source terms, and Riemann solvers.
+- `Mom/Mat/`: Precomputed matrices, eigenvalues, and eigenvectors for different moment orders (`N=1` to `N=7`).
+- `clawlib/`: Supporting routines based on the Clawpack wave-propagation framework.
+- `matlab/`: MATLAB routines for visualization and post-processing.
+- `q_init.f90`: Initialization of the particle moments.
+- `vel_init.f90`: Initialization of the fluid velocity.
+- `setprob.f90`: Reads eigenvalues, eigenvector matrices, and simulation parameters.
+- `setprob.data`: Defines the simulation parameters.
+
+  
 ## Numerical Methods
 
 The coupled system is solved on a 3D Cartesian grid using:
@@ -23,8 +37,8 @@ The coupled system is solved on a 3D Cartesian grid using:
 ## Requirements
 
 - **Fortran Compiler:** `gfortran` 
-- **Linear Algebra Libraries:** LAPACK and BLAS (`liblapack`, `libblas`)
-- **Visualization (optional):** MATLAB (for the bundled Clawpack plotting scripts)
+- **Linear Algebra Libraries:** LAPACK
+- **Visualization:** MATLAB (for the bundled Clawpack plotting scripts)
 
 ---
 
@@ -66,11 +80,7 @@ Initial conditions can be customized in [`q_init.f90`](q_init.f90) and [`vel_ini
 
 ### 4. Output and Visualization
 
-The solver writes standard Clawpack ASCII output frames in the working directory:
-- `fort.qXXXX` — Cell-averaged particle moments
-- `fort.vXXXX` — Cell-averaged fluid velocity components $(u, v, w)$
-- `fort.tXXXX` — Frame timestamps and grid metadata
-- `fort.info` — Time-stepping diagnostics (`dt`, CFL, step counts)
+The simulation results are written in Clawpack output files (`fort.*`).
 
 To visualize results in MATLAB, add `matlab/` to your path and run `plotclaw3` from the repository root (configured via [`setplot3.m`](setplot3.m) and [`afterframe.m`](afterframe.m)):
 
@@ -84,6 +94,19 @@ plotclaw3;
 
 ## References
 
-1. **Helzel, C. and Tzavaras, A. E.** — *A kinetic-fluid model for the sedimentation of rod-like particles in dilute suspensions*. [arXiv:1510.03235](https://doi.org/10.48550/arXiv.1510.03235).
-2. **LeVeque, R. J. (2002)** — *Finite Volume Methods for Hyperbolic Problems*. Cambridge University Press. [clawpack.org](https://www.clawpack.org/).
-3. **Lee, L. (2010)** — *A class of high-resolution algorithms for incompressible flows on Cartesian grids*. Computers & Fluids, 39(8), 1332–1347.
+## References
+
+The mathematical model is based on the work of Helzel and Tzavaras on the sedimentation of rod-like particles in dilute suspensions.
+
+- [Helzel and Tzavaras – Sedimentation of Rod-Like Particles](https://doi.org/10.48550/arXiv.1510.03235)
+
+The hyperbolic part of the system is solved using the wave-propagation method described by LeVeque.
+
+- [LeVeque (2002) – Finite Volume Methods for Hyperbolic Problems](https://www.clawpack.org/fvmhp_materials/)
+
+The numerical solution of the incompressible Navier–Stokes equations is based on the high-resolution method described by Lee.
+
+- [Lee (2010) – A Class of High-Resolution Algorithms for Incompressible Flows](https://doi.org/10.1016/j.compfluid.2010.01.012)
+
+The implementation is based on the Clawpack framework.
+- [Clawpack wave-propagation framework](https://www.clawpack.org/).
