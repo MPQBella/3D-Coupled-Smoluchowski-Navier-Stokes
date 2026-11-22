@@ -94,8 +94,6 @@ plotclaw3;
 
 ## References
 
-## References
-
 The mathematical model is based on the work of Helzel and Tzavaras on the sedimentation of rod-like particles in dilute suspensions.
 
 - [Helzel and Tzavaras – Sedimentation of Rod-Like Particles](https://doi.org/10.48550/arXiv.1510.03235)
