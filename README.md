@@ -6,7 +6,6 @@ This repository contains a high-performance Fortran implementation of a three-di
 
 The particle orientation distribution function $\psi(\mathbf{x}, \mathbf{m}, t)$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $\text{meqn}(N) = (N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$** at runtime without recompilation.
 
-For a detailed file-by-file and mathematical walkthrough, see [CODE_OVERVIEW.md](CODE_OVERVIEW.md).
 
 ---
 
