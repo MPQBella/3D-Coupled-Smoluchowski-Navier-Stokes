@@ -1,3 +1,5 @@
+# Todo Makefile anpassen
+
 # 3D-Coupled-Smoluchowski-Navier-Stokes
 
 **Authors:** Erik Chudzik and Bella Duong
