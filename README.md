@@ -18,6 +18,7 @@ The implementation is based on the Clawpack framework.
 - `Mom/`: Moment equations for the particle orientation distribution, source terms, and Riemann solvers.
 - `Mom/Mat/`: Precomputed matrices, eigenvalues, and eigenvectors for different moment orders (`N=1` to `N=7`).
 - `clawlib/`: Supporting routines based on the Clawpack wave-propagation framework.
+- `lapack/`: Linear algebra routines (LAPACK) used by the implicit drift-diffusion solver.
 - `matlab/`: MATLAB routines for visualization and post-processing.
 - `q_init.f90`: Initialization of the particle moments.
 - `vel_init.f90`: Initialization of the fluid velocity.
