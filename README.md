@@ -14,6 +14,7 @@ The implementation is based on the Clawpack framework.
 ## File Overview
 
 - `driver.f90`, `claw3ez.f90`, `claw3.f90`:  Main routines for initializing and running the coupled 3D simulation.
+- `claw3ez.data`: Defines grid resolution, domain bounds, time-stepping, limiters, and boundary conditions.
 - `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including projection method, diffusion, and Riemann solvers.
 - `Mom/`: Moment equations for the particle orientation distribution, source terms, and Riemann solvers.
 - `Mom/Mat/`: Precomputed matrices, eigenvalues, and eigenvectors for different moment orders (`N=1` to `N=7`).
@@ -21,7 +22,7 @@ The implementation is based on the Clawpack framework.
 - `lapack/`: Linear algebra routines (LAPACK) used by the implicit drift-diffusion solver.
 - `matlab/`: MATLAB routines for visualization and post-processing.
 - `q_init.f90`: Initialization of the particle moments.
-- `setprob.f90`: Reads eigenvalues, eigenvector matrices, and simulation parameters.
+- `setprob.f90`: Reads simulation parameters from `setprob.data` and loads the moment eigensystems.
 - `setprob.data`: Defines the simulation parameters.
 
   
