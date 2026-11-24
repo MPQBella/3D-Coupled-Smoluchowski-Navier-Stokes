@@ -15,7 +15,8 @@
       double precision A(meqn,meqn), Av(meqn), v(meqn)
       double precision Y(meqn,meqn), rhs(meqn,1)
 	  
-      double precision, parameter :: Dr = 0.1d0
+      double precision eta, Dr, delta
+      common /comsrc/ eta, Dr, delta
       
       double precision ux, uy, uz
       double precision vx, vy, vz
