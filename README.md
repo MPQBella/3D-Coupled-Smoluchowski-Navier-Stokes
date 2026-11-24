@@ -6,7 +6,7 @@
 
 This repository contains a high-performance Fortran implementation of a three-dimensional coupled kinetic-fluid model describing the sedimentation of rod-like particles in a fluid under the influence of gravity. The model combines the Smoluchowski equation for particle orientation dynamics with the incompressible Navier–Stokes equations for fluid flow. 
 
-The particle orientation distribution function $\psi(\mathbf{x}, \mathbf{m}, t)$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $\text{meqn}(N) = (N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$** at runtime without recompilation.
+The particle orientation distribution function $f$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $N = (N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$** at runtime without recompilation.
 
 The implementation is based on the Clawpack framework.
 
