@@ -21,7 +21,6 @@ The implementation is based on the Clawpack framework.
 - `lapack/`: Linear algebra routines (LAPACK) used by the implicit drift-diffusion solver.
 - `matlab/`: MATLAB routines for visualization and post-processing.
 - `q_init.f90`: Initialization of the particle moments.
-- `vel_init.f90`: Initialization of the fluid velocity.
 - `setprob.f90`: Reads eigenvalues, eigenvector matrices, and simulation parameters.
 - `setprob.data`: Defines the simulation parameters.
 
