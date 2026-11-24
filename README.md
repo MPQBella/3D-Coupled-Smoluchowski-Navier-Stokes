@@ -61,6 +61,8 @@ Edit [`setprob.data`](setprob.data) to select the moment truncation order $N \in
 ```text
 1                N_order (moment truncation order 1 to 7)
 1.0d-2           eta (viscosity)
+0.1d0            Dr (rotational diffusion)
+1.0d0            delta (buoyancy coupling)
 ```
 
 #### Grid, Time-Stepping & Boundary Parameters (`claw3ez.data`)
