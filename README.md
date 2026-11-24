@@ -72,7 +72,7 @@ Edit [`claw3ez.data`](claw3ez.data) to configure:
 - Domain bounds, output times (`nout`, `tfinal`), CFL limits, and wave limiters (`mthlim_moment`, `mthlim_navsto`)
 - Boundary conditions (`mthbc = 2` for periodic boundaries, required by the 3D FFT)
 
-Initial conditions can be changed in [`q_init.f90`](q_init.f90) and [`vel_init.f90`](vel_init.f90); rotational diffusion (`Dr`) and buoyancy coupling (`delta`) are set in [`Mom/src3_mom.f90`](Mom/src3_mom.f90) and [`NavSto/src3_navsto.f90`](NavSto/src3_navsto.f90).
+Initial conditions can be changed in [`q_init.f90`](q_init.f90); rotational diffusion (`Dr`) and buoyancy coupling (`delta`) are set in [`Mom/src3_mom.f90`](Mom/src3_mom.f90) and [`NavSto/src3_navsto.f90`](NavSto/src3_navsto.f90).
 
 ### 3. Run
 
