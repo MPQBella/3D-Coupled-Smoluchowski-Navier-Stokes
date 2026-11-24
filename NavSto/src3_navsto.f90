@@ -26,13 +26,11 @@
       
       integer L, i, j, k, fn
 
-      double precision eta                       
-      common /comsrc/  eta
+      double precision eta, Dr, delta
+      common /comsrc/  eta, Dr, delta
       
       double precision pi2
       common /compro/  pi2
-      
-      double precision, parameter :: delta = 1d0
 
       dm(1) = mx ; dm(2) = my ; dm(3) = mz
       
