@@ -63,8 +63,6 @@ Edit [`setprob.data`](setprob.data) to select the moment truncation order $N \in
 1.0d-2           eta (viscosity)
 ```
 
-%At runtime, `driver.f90` dynamically allocates memory for $\text{meqn}(N)$, `load_moments.f90` loads the 9 eigensystem files from `Mom/Mat/N=<N>/`, `claw3ez.f90` broadcasts `mthlim_moment` to all $\text{meqn}$ waves, and %`matrix_drift_diffusion.f90` dispatches to the corresponding drift-diffusion routine.
-
 #### Grid, Time-Stepping & Boundary Parameters (`claw3ez.data`)
 
 Edit [`claw3ez.data`](claw3ez.data) to configure:
