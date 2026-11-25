@@ -69,11 +69,14 @@ Edit [`setprob.data`](setprob.data) to select the moment truncation order, fluid
 
 #### Grid, Time-Stepping & Boundary Parameters (`claw3ez.data`)
 
-**_____TODO_____** andere Sachen auch rein (method(1-7), cflv(1), cfl(2),...) **_____**
-
 Edit [`claw3ez.data`](claw3ez.data) to configure:
-- Grid resolution `mx`, `my`, `mz` 
-- Domain bounds (`xlower`,`xupper`,...), output times (`nout`, `tfinal`), CFL limits, and wave limiters (`mthlim_moment`, `mthlim_navsto`)
+
+- Grid resolution (`mx`, `my`, `mz`) and domain bounds (`xlower`, `xupper`, ...)
+- Output times (`nout`, `tfinal`)
+- Initial and maximum time step (`dtv(1)`, `dtv(2)`)
+- Maximum and desired CFL numbers (`cflv(1)`, `cflv(2)`)
+- Numerical method settings (`method(1-7)`), including time stepping, order of accuracy, transverse wave propagation, and source term splitting
+- Wave limiters (`mthlim_moment`, `mthlim_navsto`)
 - Boundary conditions (`mthbc = 2` for periodic boundaries, required by the 3D FFT)
 
 ### 3. Run
