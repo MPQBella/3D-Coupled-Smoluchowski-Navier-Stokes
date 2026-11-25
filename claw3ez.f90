@@ -66,15 +66,11 @@
       do i = 1, 7
       
         read(55,*) method(i) 
-write(6,*) method(i) 
       enddo
       
       
       read(55,*) mthlim_moment
       read(55,*) mthlim_navsto
-
-      write(6,*) mthlim_moment
-      write(6,*) mthlim_navsto
       
       do i = 1, meqn
          mthlim1(i) = mthlim_moment

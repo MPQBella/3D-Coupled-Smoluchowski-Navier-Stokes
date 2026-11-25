@@ -1,12 +1,10 @@
-# Todo Makefile anpassen
-
 # 3D-Coupled-Smoluchowski-Navier-Stokes
 
 **Authors:** Erik Chudzik and Bella Duong
 
 This repository contains a high-performance Fortran implementation of a three-dimensional coupled kinetic-fluid model describing the sedimentation of rod-like particles in a fluid under the influence of gravity. The model combines the Smoluchowski equation for particle orientation dynamics with the incompressible Navier–Stokes equations for fluid flow. 
 
-The particle orientation distribution function $f$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $M=(N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$**.
+The particle orientation distribution function $f$ on the unit sphere $\mathbb{S}^2$ is approximated using even-degree spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $M=(N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$**.
 
 The implementation is based on the Clawpack framework.
 
@@ -15,14 +13,14 @@ The implementation is based on the Clawpack framework.
 
 - `driver.f90`, `claw3ez.f90`, `claw3.f90`:  Main routines for initializing and running the coupled 3D simulation.
 - `claw3ez.data`: Defines grid resolution, domain bounds, time-stepping, limiters, and boundary conditions.
-- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including a projection method for a divergence free velocity field, a Crank–Nicolson method in time
+- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including a projection method for a divergence-free velocity field, a Crank–Nicolson method in time
    and central finite differences in space for the diffusive subproblem, and Riemann solvers for the transport subproblem.
 - `Mom/`:   $M$-dimensional moment equation solver, including an implicit trapezoidal method for the drift-diffusion terms, and Riemann solvers for the transport subproblem.
 - `Mom/Mat/`: Precomputed matrices, eigenvalues, and eigenvectors for different moment orders (`N=1` to `N=7`) for the Riemann solvers.
 - `clawlib/`: Supporting routines based on the Clawpack wave-propagation framework.
-- `lapack/`: Linear algebra routines (LAPACK) used by the implicit drift-diffusion solver.
-- `matlab/`: MATLAB routines for visualization and post-processing.
-- `q_init.f90`: Initialization of the particle moments.
+- `lapack/`: Bundled linear algebra routines (LAPACK/BLAS) used by the implicit drift-diffusion solver.
+- `matlab/`: Bundled VisClaw MATLAB routines for visualization and post-processing.
+- `q_init.f90`, `vel_init.f90`: Initialization of the particle moments and fluid velocity field.
 - `setprob.f90`: Reads simulation parameters from `setprob.data` and loads the moment eigensystems.
 - `setprob.data`: Defines the simulation parameters.
 
@@ -33,16 +31,15 @@ The coupled system is solved on a 3D Cartesian grid using:
 
 - **Splitting Method:** Second-order splitting alternating between kinetic drift-diffusion, viscous diffusion, pressure projection, and hyperbolic advection.
 - **Wave-Propagation Method:** High-resolution 3D finite-volume wave-propagation algorithm in Clawpack (LeVeque), with normal (`rpn3`), transverse (`rpt3`), and double-transverse (`rptt3`) Riemann solvers.
-- **Projection Method:** Fractional-step projection enforcing the incompressibility condition $\nabla \cdot \mathbf{u} = 0$ via a 3D FFT Poisson solver (`fourn.f90`).
+- **Projection Method:** Projection step enforcing the incompressibility condition $\nabla \cdot \mathbf{u} = 0$ via a 3D FFT Poisson solver (`fourn.f90`).
 - **Implicit Source Integration:** Crank–Nicolson time integration for viscous fluid diffusion (via 3D FFT) and kinetic rotational drift-diffusion (using LAPACK `dgesv`).
 
 ---
 
 ## Requirements
 
-- **Fortran Compiler:** `gfortran` 
-- **Linear Algebra Libraries:** LAPACK
-- **Visualization:** MATLAB (for the bundled Clawpack plotting scripts)
+- **Fortran Compiler:** `gfortran` (required LAPACK/BLAS and Clawpack routines are bundled locally)
+- **Visualization:** MATLAB (optional, for the bundled VisClaw plotting scripts)
 
 ---
 
@@ -56,9 +53,9 @@ make
 
 ### 2. Configure the Simulation
 
-#### Moment Order & Viscosity (`setprob.data`)
+#### Model & Physical Parameters (`setprob.data`)
 
-Edit [`setprob.data`](setprob.data) to select the moment truncation order, fluid viscosity, rotational diffusion and buoyancy parameter:
+Edit [`setprob.data`](setprob.data) to select the moment truncation order, fluid viscosity, rotational diffusion, and buoyancy parameter:
 
 ```text
 1                N_order (moment truncation order 1 to 7)
@@ -90,12 +87,9 @@ Edit [`claw3ez.data`](claw3ez.data) to configure:
 
 The simulation results are written in Clawpack output files (`fort.*`).
 
-To visualize results in MATLAB, ensure that the VisClaw MATLAB tools (`$CLAW/visclaw/src/matlab`) are on your MATLAB path.
-
-Add `matlab/` to your path and run `plotclaw3` from the repository root (configured via [`setplot3.m`](setplot3.m) and [`afterframe.m`](afterframe.m)):
+To visualize results in MATLAB, add the bundled `matlab/` directory to your path and run `plotclaw3` from the repository root (configured via [`setplot3.m`](setplot3.m) and [`afterframe.m`](afterframe.m)):
 
 ```matlab
-addpath(fullfile(getenv('CLAW'), 'visclaw', 'src', 'matlab'));
 addpath('matlab');
 plotclaw3;
 ```

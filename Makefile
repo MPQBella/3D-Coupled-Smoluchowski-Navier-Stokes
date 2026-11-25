@@ -7,17 +7,17 @@
 #       To compile a single file.f type:        make file.o
 #       (from the application sub-directory)
 
-CLAW ?= /$PATH$/$TO$/$THIS$/$FOLDER$
-
+F90    = gfortran
 FFLAGS ?= -O2 -mcmodel=large -fno-pie -I. -IMom
-LFLAGS = $(FFLAGS)
-F77 = gfortran -c
-LINK = gfortran -mcmodel=large
-F90 = gfortran
 
-# Default target when typing just 'make'
-default: xclaw
+SRC_DIRS = NavSto NavSto/rp Mom Mom/rp clawlib lapack
+SRCS     = $(wildcard *.f90) $(foreach d,$(SRC_DIRS),$(wildcard $(d)/*.f $(d)/*.f90))
+OBJECTS  = $(patsubst %.f,%.o,$(patsubst %.f90,%.o,$(SRCS)))
+
 all: xclaw
+
+xclaw: $(OBJECTS)
+	$(F90) $(FFLAGS) $^ -o $@
 
 %.o: %.f90
 	$(F90) -c $(FFLAGS) $< -o $@
@@ -25,66 +25,10 @@ all: xclaw
 %.o: %.f
 	$(F90) -c $(FFLAGS) $< -o $@
 
-OBJECTS = \
-  driver.o \
-  q_init.o \
-  vel_init.o \
-  setprob.o \
-  claw3ez.o \
-  claw3.o \
-  ./clawlib/bc3.o \
-  ./clawlib/out3.o \
-  ./clawlib/step3.o \
-  ./clawlib/flux3.o \
-  ./clawlib/copy3.o \
-  ./clawlib/limiter.o \
-  ./clawlib/philim.o \
-  ./clawlib/chkmth.o \
-  ./clawlib/dimsp3.o \
-  ./clawlib/step3ds.o \
-  ./NavSto/div_free_cell_ave.o \
-  ./NavSto/fourn.o \
-  ./NavSto/navsto.o \
-  ./NavSto/projection.o \
-  ./NavSto/src3_navsto.o \
-  ./NavSto/rp/rpn3_navsto.o \
-  ./NavSto/rp/rpt3_navsto.o \
-  ./NavSto/rp/rptt3_navsto.o \
-  ./Mom/load_moments.o \
-  ./Mom/matrix_N1_drift_diffusion.o \
-  ./Mom/defineAllgMatrixN2_driftdiffusion.o \
-  ./Mom/defineAllgMatrixN3_driftdiffusion.o \
-  ./Mom/defineAllgMatrixN4_driftdiffusion.o \
-  ./Mom/defineAllgMatrixN5_driftdiffusion.o \
-  ./Mom/defineAllgMatrixN6_driftdiffusion.o \
-  ./Mom/defineAllgMatrixN7_driftdiffusion.o \
-  ./Mom/matrix_drift_diffusion.o \
-  ./Mom/src3_mom.o \
-  ./Mom/rp/rpn3_mom.o \
-  ./Mom/rp/rpt3_mom.o \
-  ./Mom/rp/rptt3_mom.o
-
-# Local LAPACK and BLAS routines
-LAPACK_OBJECTS = $(patsubst %.f,%.o,$(wildcard lapack/*.f))
-
-OBJECTS += $(LAPACK_OBJECTS)
-
-# Dependencies on include files
-./Mom/load_moments.o: ./Mom/load_moments.f90 ./Mom/moments.i
-setprob.o: setprob.f90 ./Mom/moments.i
-./Mom/src3_mom.o: ./Mom/src3_mom.f90 ./Mom/moments.i
-./Mom/rp/rpn3_mom.o: ./Mom/rp/rpn3_mom.f90 ./Mom/moments.i
-./Mom/rp/rpt3_mom.o: ./Mom/rp/rpt3_mom.f90 ./Mom/moments.i
-./Mom/rp/rptt3_mom.o: ./Mom/rp/rptt3_mom.f90 ./Mom/moments.i
-
-objects: $(OBJECTS)
-
-xclaw: $(OBJECTS)
-	$(LINK) $(LFLAGS) $(OBJECTS) -o xclaw
+setprob.o Mom/load_moments.o Mom/src3_mom.o Mom/rp/rpn3_mom.o Mom/rp/rpt3_mom.o Mom/rp/rptt3_mom.o: Mom/moments.i
 
 clean:
-	find . -name "*.o" -delete
-	find . -name "*.mod" -delete
+	find . \( -name "*.o" -o -name "*.mod" \) -delete
 	rm -f xclaw
 
-.PHONY: all default clean objects
+.PHONY: all clean
