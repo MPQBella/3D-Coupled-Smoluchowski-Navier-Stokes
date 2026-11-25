@@ -85,15 +85,17 @@ Edit [`claw3ez.data`](claw3ez.data) to configure:
 ./xclaw
 ```
 
-### 4. Output and Visualization
 
-**_____TODO_____** Visclaw erwähnen, s. "$CLAW/visclaw/src/matlab is in your Matlab" in readme.md aus clawpack/matlab **_____**
+### 4. Output and Visualization
 
 The simulation results are written in Clawpack output files (`fort.*`).
 
-To visualize results in MATLAB, add `matlab/` to your path and run `plotclaw3` from the repository root (configured via [`setplot3.m`](setplot3.m) and [`afterframe.m`](afterframe.m)):
+To visualize results in MATLAB, ensure that the VisClaw MATLAB tools (`$CLAW/visclaw/src/matlab`) are on your MATLAB path.
+
+Add `matlab/` to your path and run `plotclaw3` from the repository root (configured via [`setplot3.m`](setplot3.m) and [`afterframe.m`](afterframe.m)):
 
 ```matlab
+addpath(fullfile(getenv('CLAW'), 'visclaw', 'src', 'matlab'));
 addpath('matlab');
 plotclaw3;
 ```
