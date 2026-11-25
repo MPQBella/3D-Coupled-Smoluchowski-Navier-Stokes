@@ -75,11 +75,7 @@ setprob.o: setprob.f90 ./Mom/moments.i
 objects: $(OBJECTS)
 
 # Autodetect LAPACK flags (-llapack if available, else fallback to versioned library)
-ifeq ($(shell ld -llapack -o /dev/null 2>&1 | grep -c "cannot find"),0)
-  LAPACK ?= -llapack -lblas
-else
-  LAPACK ?= -l:liblapack.so.3 -l:libblas.so.3
-endif
+LAPACK ?= -llapack -lblas
 
 xclaw: $(OBJECTS)
 	$(LINK) $(LFLAGS) $(OBJECTS) $(LAPACK) -o xclaw
