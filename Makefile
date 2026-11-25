@@ -64,6 +64,11 @@ OBJECTS = \
   ./Mom/rp/rpt3_mom.o \
   ./Mom/rp/rptt3_mom.o
 
+# Local LAPACK and BLAS routines
+LAPACK_OBJECTS = $(patsubst %.f,%.o,$(wildcard lapack/*.f))
+
+OBJECTS += $(LAPACK_OBJECTS)
+
 # Dependencies on include files
 ./Mom/load_moments.o: ./Mom/load_moments.f90 ./Mom/moments.i
 setprob.o: setprob.f90 ./Mom/moments.i
@@ -74,11 +79,8 @@ setprob.o: setprob.f90 ./Mom/moments.i
 
 objects: $(OBJECTS)
 
-# Autodetect LAPACK flags (-llapack if available, else fallback to versioned library)
-LAPACK ?= -llapack -lblas
-
 xclaw: $(OBJECTS)
-	$(LINK) $(LFLAGS) $(OBJECTS) $(LAPACK) -o xclaw
+	$(LINK) $(LFLAGS) $(OBJECTS) -o xclaw
 
 clean:
 	find . -name "*.o" -delete
