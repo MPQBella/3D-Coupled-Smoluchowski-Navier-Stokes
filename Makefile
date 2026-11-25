@@ -7,7 +7,7 @@
 #       To compile a single file.f type:        make file.o
 #       (from the application sub-directory)
 
-CLAW ?= /gpfs/project/myduo100/claw
+CLAW ?= /$PATH$/$TO$/$THIS$/$FOLDER$
 
 FFLAGS ?= -O2 -mcmodel=large -fno-pie -I. -IMom
 LFLAGS = $(FFLAGS)

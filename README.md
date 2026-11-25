@@ -6,7 +6,7 @@
 
 This repository contains a high-performance Fortran implementation of a three-dimensional coupled kinetic-fluid model describing the sedimentation of rod-like particles in a fluid under the influence of gravity. The model combines the Smoluchowski equation for particle orientation dynamics with the incompressible Navier–Stokes equations for fluid flow. 
 
-The particle orientation distribution function $f$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $N = (N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$**.
+The particle orientation distribution function $f$ on the unit sphere $\mathbb{S}^2$ is approximated using spherical harmonics truncated at degree $2N$, yielding a hyperbolic system of $M=(N + 1)(2N + 1)$ moment equations coupled to the fluid velocity field. The solver supports moment truncation orders **$N = 1, \dots, 7$**.
 
 The implementation is based on the Clawpack framework.
 
@@ -15,9 +15,10 @@ The implementation is based on the Clawpack framework.
 
 - `driver.f90`, `claw3ez.f90`, `claw3.f90`:  Main routines for initializing and running the coupled 3D simulation.
 - `claw3ez.data`: Defines grid resolution, domain bounds, time-stepping, limiters, and boundary conditions.
-- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including projection method, diffusion, and Riemann solvers.
-- `Mom/`: Moment equations for the particle orientation distribution, source terms, and Riemann solvers.
-- `Mom/Mat/`: Precomputed matrices, eigenvalues, and eigenvectors for different moment orders (`N=1` to `N=7`).
+- `NavSto/`: Three-dimensional incompressible Navier–Stokes solver, including a projection method for a divergence free velocity field, a Crank–Nicolson method in time
+   and central finite differences in space for the diffusive subproblem, and Riemann solvers for the transport subproblem.
+- `Mom/`:   $M$-dimensional moment equation solver, including an implicit trapezoidal method for the drift-diffusion terms, and Riemann solvers for the transport subproblem.
+- `Mom/Mat/`: Precomputed matrices, eigenvalues, and eigenvectors for different moment orders (`N=1` to `N=7`) for the Riemann solvers.
 - `clawlib/`: Supporting routines based on the Clawpack wave-propagation framework.
 - `lapack/`: Linear algebra routines (LAPACK) used by the implicit drift-diffusion solver.
 - `matlab/`: MATLAB routines for visualization and post-processing.
@@ -30,10 +31,10 @@ The implementation is based on the Clawpack framework.
 
 The coupled system is solved on a 3D Cartesian grid using:
 
-- **Strang Operator Splitting:** Second-order splitting alternating between kinetic drift-diffusion, viscous diffusion, pressure projection, and hyperbolic advection.
-- **Wave-Propagation Method:** High-resolution 3D finite-volume wave-propagation scheme based on Clawpack (LeVeque), with normal (`rpn3`), transverse (`rpt3`), and double-transverse (`rptt3`) Riemann solvers.
+- **Splitting Method:** Second-order splitting alternating between kinetic drift-diffusion, viscous diffusion, pressure projection, and hyperbolic advection.
+- **Wave-Propagation Method:** High-resolution 3D finite-volume wave-propagation algorithm in Clawpack (LeVeque), with normal (`rpn3`), transverse (`rpt3`), and double-transverse (`rptt3`) Riemann solvers.
 - **Projection Method:** Fractional-step projection enforcing the incompressibility condition $\nabla \cdot \mathbf{u} = 0$ via a 3D FFT Poisson solver (`fourn.f90`).
-- **Implicit Source Integration:** Crank–Nicolson time integration for viscous fluid diffusion (via 3D FFT) and kinetic rotational drift-diffusion (via LAPACK `dgesv`).
+- **Implicit Source Integration:** Crank–Nicolson time integration for viscous fluid diffusion (via 3D FFT) and kinetic rotational drift-diffusion (using LAPACK `dgesv`).
 
 ---
 
@@ -57,20 +58,22 @@ make
 
 #### Moment Order & Viscosity (`setprob.data`)
 
-Edit [`setprob.data`](setprob.data) to select the moment truncation order $N \in \{1, \dots, 7\}$ and fluid viscosity $\eta$:
+Edit [`setprob.data`](setprob.data) to select the moment truncation order, fluid viscosity, rotational diffusion and buoyancy parameter:
 
 ```text
 1                N_order (moment truncation order 1 to 7)
-1.0d-2           eta (viscosity)
+1.0d-2           eta (fluid viscosity)
 0.1d0            Dr (rotational diffusion)
-1.0d0            delta (buoyancy coupling)
+1.0d0            delta (buoyancy parameter)
 ```
 
 #### Grid, Time-Stepping & Boundary Parameters (`claw3ez.data`)
 
+**_____TODO_____** andere Sachen auch rein (method(1-7), cflv(1), cfl(2),...) **_____**
+
 Edit [`claw3ez.data`](claw3ez.data) to configure:
 - Grid resolution `mx`, `my`, `mz` 
-- Domain bounds, output times (`nout`, `tfinal`), CFL limits, and wave limiters (`mthlim_moment`, `mthlim_navsto`)
+- Domain bounds (`xlower`,`xupper`,...), output times (`nout`, `tfinal`), CFL limits, and wave limiters (`mthlim_moment`, `mthlim_navsto`)
 - Boundary conditions (`mthbc = 2` for periodic boundaries, required by the 3D FFT)
 
 ### 3. Run
@@ -80,6 +83,8 @@ Edit [`claw3ez.data`](claw3ez.data) to configure:
 ```
 
 ### 4. Output and Visualization
+
+**_____TODO_____** Visclaw erwähnen, s. "$CLAW/visclaw/src/matlab is in your Matlab" in readme.md aus clawpack/matlab **_____**
 
 The simulation results are written in Clawpack output files (`fort.*`).
 
@@ -91,7 +96,6 @@ plotclaw3;
 ```
 
 ---
-
 
 ## References
 

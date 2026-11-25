@@ -172,25 +172,13 @@ c
 c
 c     # initialize flux increments:
 c     -----------------------------
-c
-      do 10 m=1,meqn
-         do 10 i = 1-mbc, mx+mbc
-            qadd(i,m) = 0.d0
-            fadd(i,m) = 0.d0
-            gadd(i,m,1,-1) = 0.d0
-            gadd(i,m,1, 0) = 0.d0
-            gadd(i,m,1, 1) = 0.d0
-            hadd(i,m,1,-1) = 0.d0
-            hadd(i,m,1, 0) = 0.d0
-            hadd(i,m,1, 1) = 0.d0
-            gadd(i,m,2,-1) = 0.d0
-            gadd(i,m,2, 0) = 0.d0
-            gadd(i,m,2, 1) = 0.d0
-            hadd(i,m,2,-1) = 0.d0
-            hadd(i,m,2, 0) = 0.d0
-            hadd(i,m,2, 1) = 0.d0
-   10    continue
-c
+
+      qadd = 0.d0
+      fadd = 0.d0
+      gadd = 0.d0
+      hadd = 0.d0
+      gadd = 0.d0
+
 c     # local method parameters
       if (method(3) .lt. 0) then
 c        # dimensional splitting
