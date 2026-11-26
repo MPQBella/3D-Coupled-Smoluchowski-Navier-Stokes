@@ -9,7 +9,7 @@
 !      mom1st: Zeroth moment of the particle distribution.
 !      eta: Parameter in the diffusion equation.
 !      delta: Buoyancy parameter.
-!      dU: Complex array used for the FFT.
+
 
       integer, intent(in) :: maxmx, maxmy, maxmz, mvel, mbc
       integer, intent(in) :: mx, my, mz
