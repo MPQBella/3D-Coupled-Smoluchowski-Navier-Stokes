@@ -1,4 +1,5 @@
-!     moments.i - Common storage for moment eigensystems (N=1..7, up to 120 moments)
+!     Common block for storing the eigenvalues and eigenvector
+!     matrices of the moment transport matrices A, B, and C (N=1..7, up to 120 moments)
       integer, parameter :: MAX_MOM = 120
       integer :: N_order, meqn_mom
       double precision :: R_A(MAX_MOM, MAX_MOM), Rinv_A(MAX_MOM, MAX_MOM)
