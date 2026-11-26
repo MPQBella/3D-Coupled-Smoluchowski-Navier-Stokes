@@ -111,4 +111,4 @@ The numerical solution of the incompressible Navier–Stokes equations is based 
 - [Lee (2010) – A Class of High-Resolution Algorithms for Incompressible Flows](https://doi.org/10.1016/j.compfluid.2010.01.012)
 
 The implementation is based on the Clawpack framework.
-- [Clawpack](https://www.clawpack.org/).
+- [Clawpack](https://www.clawpack.org/)
