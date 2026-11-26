@@ -1,5 +1,5 @@
 !     =================================================================================================================
-      subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux)
+      subroutine claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,mcapa,maux,mwork,q,uvw,work,aux)
 !     =================================================================================================================
 
 !     q: Cell-averaged particle moments
@@ -63,10 +63,13 @@
 
 !     input parameters for clawpack routines
 
-      do i = 1, 7
+      do i = 1, 5
       
         read(55,*) method(i) 
       enddo
+
+      method(6) = mcapa
+      method(7) = maux
       
       
       read(55,*) mthlim_moment
@@ -107,13 +110,6 @@
       if ( mbc1 .ne. mbc ) then
       
          write(6,*) '*** ERROR ***  mbc set wrong in input or driver'
-         stop
-         
-      endif
-
-      if ( method(7) .ne. maux ) then
-      
-         write(6,*) '*** ERROR ***  method(7) should equal maux'
          stop
          
       endif

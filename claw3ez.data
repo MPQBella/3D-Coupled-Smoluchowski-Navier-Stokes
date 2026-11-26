@@ -17,8 +17,6 @@
 22      	method(3)   = transverse order
 1 	   	method(4)   = verbosity of output
 2    		method(5)   = source term splitting
-0    		method(6)   = mcapa
-3  	  	method(7)   = maux (should agree with parameter in driver)
 
 4       	mthlim_moment     = limiter for each wave in moments solver
 0 	    	mthlim_navsto     = limiter for the wave in Navier Stokes solver

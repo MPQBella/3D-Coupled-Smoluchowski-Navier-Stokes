@@ -5,6 +5,7 @@
       integer, parameter :: mbc  = 2    ! Number of ghost cells
       integer, parameter :: mvel = 3    ! Velocities in x, y and z-direction
       integer, parameter :: mwaves2 = 1 ! One wave in navier stokes solver
+      integer, parameter :: mcapa = 0   ! Capacity function index (method(6))
       integer, parameter :: maux = 3    ! Face velocities in x, y and z-direction
 
       integer :: maxmx, maxmy, maxmz
@@ -61,7 +62,7 @@
 
       allocate(work(mwork))
       
-      call claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,maux,mwork,q,uvw,work,aux)
+      call claw3ez(maxmx,maxmy,maxmz,meqn,mvel,mwaves1,mwaves2,mbc,mcapa,maux,mwork,q,uvw,work,aux)
 
       deallocate(work)
       deallocate(aux)
