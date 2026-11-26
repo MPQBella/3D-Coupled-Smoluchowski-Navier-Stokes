@@ -38,9 +38,11 @@ The coupled system is solved on a 3D Cartesian grid using:
 
 ## Requirements
 
-- **Fortran Compiler:** `gfortran` (required LAPACK/BLAS and Clawpack routines are bundled locally)
+- **Fortran Compiler:** `gfortran` (the required LAPACK/BLAS and Clawpack routines are included in this repository)
 - **Visualization:** MATLAB (optional, for the bundled VisClaw plotting scripts)
 
+Further information and installation instructions for Clawpack
+are available at [www.clawpack.org](https://www.clawpack.org/).
 ---
 
 ## Compilation and Execution
