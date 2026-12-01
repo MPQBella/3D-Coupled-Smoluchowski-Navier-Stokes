@@ -2,6 +2,9 @@
        subroutine src3_mom(maxmx,maxmy,maxmz,meqn,mvel,mbc,mx,my,mz,dx,dy,dz,q,uvw,maux,aux,dt)
 !      ========================================================================================
 
+!      Solves the drift-diffusion subproblem of the moment system
+!      using the implicit trapezoidal rule.
+
       implicit none
       include 'moments.i'
       
@@ -66,7 +69,7 @@
             wy = (uvw(i  ,j+1,k  ,3) - uvw(i  ,j-1,k  ,3)) / dy2
             wz = (uvw(i  ,j  ,k+1,3) - uvw(i  ,j  ,k-1,3)) / dz2
 
-            ! Initialise A
+            ! A = D(grad(u)) + Dr * E.
            
             call compute_drift_diffusion_matrix(N_order, A, Dr, meqn, ux, uy, uz, vx, vy, vz, wx, wy, wz)
 
