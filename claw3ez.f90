@@ -4,7 +4,7 @@
 
 !     q: Cell-averaged particle moments
 !     uvw: Cell-averaged fluid velocity components
-!     aux: Auxiliary array for the Riemann solvers
+!     aux: Auxiliary array for interface velocities computed in src3_mom.f90
 
 
       implicit double precision (a-h,o-z)

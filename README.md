@@ -73,7 +73,7 @@ Edit [`claw3ez.data`](claw3ez.data) to configure:
 - Output times (`nout`, `tfinal`)
 - Initial and maximum time step (`dtv(1)`, `dtv(2)`)
 - Maximum and desired CFL numbers (`cflv(1)`, `cflv(2)`)
-- Numerical method settings (`method(1-5)`), including time stepping, order of accuracy, transverse wave propagation, verbosity, and source term splitting (`method(6)` = `mcapa` and `method(7)` = `maux` are set directly in [`driver.f90`](driver.f90))
+- Numerical method settings (`method(1-5)`), including time stepping, order of accuracy, transverse wave propagation, verbosity, and source term splitting.
 - Wave limiters (`mthlim_moment`, `mthlim_navsto`)
 - Boundary conditions (`mthbc = 2` for periodic boundaries, required by the 3D FFT)
 

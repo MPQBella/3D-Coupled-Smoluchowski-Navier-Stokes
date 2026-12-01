@@ -5,8 +5,8 @@
       integer, parameter :: mbc  = 2    ! Number of ghost cells
       integer, parameter :: mvel = 3    ! Velocities in x, y and z-direction
       integer, parameter :: mwaves2 = 1 ! One wave in navier stokes solver
-      integer, parameter :: mcapa = 0   ! Capacity function index (method(6))
-      integer, parameter :: maux = 3    ! Face velocities in x, y and z-direction
+      integer, parameter :: mcapa = 0   ! Capacity function index                 ( method(6) in orginal code, is fixed here )
+      integer, parameter :: maux = 3    ! Face velocities in x, y and z-direction ( method(7) in orginal code, is fixed here )
 
       integer :: maxmx, maxmy, maxmz
       integer :: N_order, meqn, mwaves1, ios, mwork
