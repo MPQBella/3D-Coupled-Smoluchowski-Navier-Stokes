@@ -80,7 +80,7 @@
               Y(m, m) = 1d0
             end do
 
-	    ! Compute (I - dt/2 * A)
+	        ! Compute (I - dt/2 * A)
 
             Y = Y - dt/2 * A
 	 		 
