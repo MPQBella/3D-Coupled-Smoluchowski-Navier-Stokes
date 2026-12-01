@@ -4,11 +4,7 @@
 !     =========================================================================================================
 
 !     Solve the 3D incompressible Navier-Stokes equations for one time step.
-!
-!     uvw: Cell-averaged fluid velocity components (u, v, w).
-!     mom1st: Zeroth moment of the particle distribution.
-!     aux: Auxiliary array containing fluid velocity components.
-!     phi: Scalar potential used in the projection step.
+
 
       implicit double precision (a-h,o-z)
       external rpn3, rpt3, rptt3
