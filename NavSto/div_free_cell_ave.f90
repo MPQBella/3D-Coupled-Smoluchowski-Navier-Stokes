@@ -1,6 +1,7 @@
 subroutine div_free_cell_ave(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,dx,dy,dz,phi,uvw)
 
-! Correct the cell-averaged velocity field to make it divergence-free
+! Correct the cell-averaged velocity field to make it divergence-free up to second order
+! and account for the pressure term in the Navier Stokes equation
 
 ! phi: Scalar potential used in the projection step
 ! uvw: Cell-averaged fluid velocity components (u, v, w)

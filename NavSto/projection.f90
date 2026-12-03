@@ -1,6 +1,6 @@
       subroutine projection(maxmx,maxmy,maxmz,mbc,mx,my,mz,xlower,ylower,zlower,maux,mvel,dx,dy,dz,dt,told,uvw,aux,mthbc,phi)
 
-!     Projection method for the 3D incompressible Navier-Stokes equations
+!     Projection method to compute a divergence free face-centered velocity field, needed by the Riemann solvers
 !
 !     uvw: Cell-averaged fluid velocity components (u, v, w)
 !     aux: Face-centered velocity components
@@ -13,7 +13,7 @@
          
       double precision, intent(in) :: uvw(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, mvel)
       
-      double precision, intent(out) :: aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, maux)
+      double precision, intent(out) :: aux(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, maux) ! Face-centered velocity field
       double precision, intent(out) :: phi(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc)
       
       double precision phi_dummy(1-mbc:maxmx+mbc, 1-mbc:maxmy+mbc, 1-mbc:maxmz+mbc, 1) ! Add fourth component in order to use bc3

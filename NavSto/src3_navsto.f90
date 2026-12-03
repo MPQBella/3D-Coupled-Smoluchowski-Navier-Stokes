@@ -2,14 +2,12 @@
        subroutine src3_navsto(maxmx,maxmy,maxmz,mvel,mbc,mx,my,mz,dx,dy,dz,dt,mom1st,uvw)
 !      ==================================================================================
 
-
-!      Source term solver for the 3D Navier-Stokes equations
+!      Solver for the diffusion subproblem with buoyancy in the Navier-Stokes equations
 !
 !      uvw: Fluid velocity components (u, v, w).
 !      mom1st: Zeroth moment of the particle distribution.
 !      eta: Parameter in the diffusion equation.
 !      delta: Buoyancy parameter.
-
 
       integer, intent(in) :: maxmx, maxmy, maxmz, mvel, mbc
       integer, intent(in) :: mx, my, mz
